@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Operating Procedure: Retail Banking Complaints Management — EAEF Process Analysis Report</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --gray-100:#161616; --gray-90:#262626; --gray-80:#393939; --gray-70:#525252;
+  --gray-60:#6f6f6f; --gray-50:#8d8d8d; --gray-30:#c6c6c6; --gray-20:#e0e0e0;
+  --gray-10:#f4f4f4; --white:#ffffff;
+  --blue-60:#0f62fe; --blue-70:#0043ce; --blue-80:#002d9c; --blue-10:#edf5ff;
+  --green-60:#24a148; --green-10:#defbe6;
+  --yellow-30:#f1c21b; --yellow-10:#fcf4d6;
+  --red-60:#da1e28; --red-10:#fff1f1;
+  --purple-60:#8a3ffc; --purple-10:#e8daff;
+  --teal-60:#009d9a; --teal-10:#d9fbfb;
+  --sidebar-w: 280px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; line-height: 1.5;
+  color: var(--gray-100); background: var(--white); }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+  background: var(--gray-100); color: var(--white); overflow-y: auto;
+  padding: 0; z-index: 100; display: flex; flex-direction: column;
+}
+.sidebar-header { padding: 24px 20px 16px; border-bottom: 1px solid var(--gray-80); }
+.sidebar-header .ibm-logo { font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  color: var(--blue-60); margin-bottom: 12px; text-transform: uppercase; }
+.sidebar-header h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--white); }
+.sidebar-header .subtitle { font-size: 12px; color: var(--gray-50); }
+.nav-item {
+  display: block; padding: 8px 20px; color: var(--gray-30); text-decoration: none;
+  font-size: 13px; border-left: 3px solid transparent; transition: all 0.15s;
+}
+.nav-item:hover { background: var(--gray-90); color: var(--white); }
+.nav-item.active { border-left-color: var(--blue-60); background: rgba(15,98,254,0.08); color: var(--white); font-weight: 500; }
+.nav-summary { font-weight: 500; padding-top: 16px; padding-bottom: 12px; color: var(--white); }
+.nav-phase { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--gray-50); margin-top: 16px; padding-bottom: 4px; }
+.nav-phase:hover { color: var(--white); }
+.nav-sub { padding-left: 28px; font-size: 13px; }
+.nav-group { border-bottom: 1px solid var(--gray-90); padding-bottom: 4px; }
+
+/* ── MAIN CONTENT ── */
+.main { margin-left: var(--sidebar-w); padding: 40px 48px 80px; max-width: 1100px; }
+
+/* ── HEADER ── */
+.page-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--gray-20); }
+.page-header h1 { font-size: 32px; font-weight: 300; margin-bottom: 8px; }
+.page-header .description { font-size: 16px; color: var(--gray-70); font-style: italic; }
+.page-header .meta { font-size: 13px; color: var(--gray-60); margin-top: 4px; }
+
+/* ── SECTIONS ── */
+.section { margin-bottom: 48px; scroll-margin-top: 16px; }
+.section h2 { font-size: 24px; font-weight: 300; margin-bottom: 16px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--blue-60); }
+.subsection { margin: 32px 0; scroll-margin-top: 16px; }
+.subsection h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: var(--gray-100); }
+.subsubsection { margin: 24px 0 24px 16px; scroll-margin-top: 16px; }
+.subsubsection h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--gray-80); }
+.phase-title { color: var(--gray-100); }
+p { margin-bottom: 8px; line-height: 1.6; }
+.label { color: var(--gray-100); }
+blockquote { border-left: 3px solid var(--blue-60); padding: 8px 16px; margin: 12px 0;
+  background: var(--blue-10); font-style: italic; color: var(--gray-70); }
+ul, ol { margin: 8px 0 12px 20px; }
+li { margin-bottom: 4px; line-height: 1.5; }
+
+/* ── STATS GRID ── */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+.stat {
+  background: var(--gray-10); border: 1px solid var(--gray-20); padding: 20px 16px;
+  text-align: center; border-radius: 4px;
+}
+.stat-num { display: block; font-size: 36px; font-weight: 600; color: var(--blue-60); }
+.stat-label { display: block; font-size: 12px; color: var(--gray-70); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── COMPLEXITY BAR ── */
+.zone-bar-wrap { margin: 24px 0; }
+.bar-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--gray-70); margin-bottom: 8px; }
+.zone-bar { display: flex; height: 36px; border-radius: 4px; overflow: hidden; }
+.zone-seg { display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: var(--white); min-width: 60px; }
+.zone-green { background: var(--green-60); }
+.zone-amber { background: var(--yellow-30); color: var(--gray-100); }
+.zone-red { background: var(--red-60); }
+
+/* ── TABLES ── */
+.table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--gray-20); border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  background: var(--gray-100); color: var(--white); padding: 10px 16px;
+  text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.5px; white-space: nowrap;
+}
+tbody td { padding: 10px 16px; border-bottom: 1px solid var(--gray-20); vertical-align: top; line-height: 1.5; }
+tbody tr.alt { background: var(--gray-10); }
+tbody tr:hover { background: var(--blue-10); }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 24px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap;
+}
+.badge-green { background: var(--green-10); color: var(--green-60); }
+.badge-amber { background: var(--yellow-10); color: #6e4c00; }
+.badge-red { background: var(--red-10); color: var(--red-60); }
+.badge-essential { background: var(--blue-10); color: var(--blue-70); }
+.badge-opportunity { background: var(--purple-10); color: var(--purple-60); }
+.badge-quickwin { background: var(--teal-10); color: var(--teal-60); }
+
+/* ── FOOTER ── */
+.footer { margin-top: 64px; padding: 24px 0; border-top: 1px solid var(--gray-20);
+  font-size: 12px; color: var(--gray-60); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidebar { width: 100%; height: auto; position: relative; }
+  .main { margin-left: 0; padding: 24px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="ibm-logo">IBM</div>
+    <h2>Standard Operating Procedure: Retail Banking Complaints Management</h2>
+    <p class="subtitle">EAEF Process Analysis Report</p>
+  </div>
+  <a href="#summary" class="nav-item nav-summary">Executive Summary</a><div class="nav-group">
+      <a href="#executive-summary" class="nav-item nav-phase">Executive Summary</a></div><div class="nav-group">
+      <a href="#1-policy-analysis" class="nav-item nav-phase">1. Policy Analysis</a><a href="#key-policy-areas-requirements" class="nav-item nav-sub">Key Policy Areas &amp; Requirements</a><a href="#main-stakeholder-groups" class="nav-item nav-sub">Main Stakeholder Groups</a><a href="#pain-points-challenges" class="nav-item nav-sub">Pain Points &amp; Challenges</a><a href="#process-characteristics" class="nav-item nav-sub">Process Characteristics</a><a href="#regulatory-compliance-considerations" class="nav-item nav-sub">Regulatory &amp; Compliance Considerations</a></div><div class="nav-group">
+      <a href="#2-use-cases" class="nav-item nav-phase">2. Use Cases</a><a href="#uc-1-complaint-intake-triage-assistant" class="nav-item nav-sub">UC 1: Complaint Intake &amp; Triage Assistant</a><a href="#uc-2-cross-system-evidence-gathering-assistant" class="nav-item nav-sub">UC 2: Cross-System Evidence Gathering Assistant</a><a href="#uc-3-policy-redress-calculation-assistant" class="nav-item nav-sub">UC 3: Policy &amp; Redress Calculation Assistant</a><a href="#uc-4-resolution-letter-drafting-assistant" class="nav-item nav-sub">UC 4: Resolution Letter Drafting Assistant</a><a href="#uc-5-vulnerable-customer-protection-assistant" class="nav-item nav-sub">UC 5: Vulnerable Customer Protection Assistant</a><a href="#uc-6-sla-statutory-deadline-monitoring-assistant" class="nav-item nav-sub">UC 6: SLA &amp; Statutory Deadline Monitoring Assistant</a><a href="#uc-7-audit-trail-compliance-assurance-assistant" class="nav-item nav-sub">UC 7: Audit Trail &amp; Compliance Assurance Assistant</a></div><div class="nav-group">
+      <a href="#3-system-tool-requirements" class="nav-item nav-phase">3. System &amp; Tool Requirements</a><a href="#per-use-case-requirements" class="nav-item nav-sub">Per-Use-Case Requirements</a><a href="#cross-cutting-system-requirements" class="nav-item nav-sub">Cross-Cutting System Requirements</a><a href="#legacy-undocumented-systems-requiring-discovery" class="nav-item nav-sub">Legacy / Undocumented Systems Requiring Discovery</a></div><div class="nav-group">
+      <a href="#4-prioritization" class="nav-item nav-phase">4. Prioritization</a><a href="#prioritization-matrix" class="nav-item nav-sub">Prioritization Matrix</a><a href="#top-3-recommended-starting-points" class="nav-item nav-sub">Top 3 Recommended Starting Points</a></div><div class="nav-group">
+      <a href="#assumptions-open-questions" class="nav-item nav-phase">Assumptions &amp; Open Questions</a></div><div class="nav-group">
+      <a href="#recommended-next-steps" class="nav-item nav-phase">Recommended Next Steps</a></div></nav>
+<div class="main">
+  <header class="page-header">
+    <h1>Process Analysis Report: Standard Operating Procedure: Retail Banking Complaints Management</h1>
+    <p class="meta"><strong>Date:</strong> 2026-11-25</p>
+    <p class="meta"><strong>Analyzed by:</strong> IBM Consulting — Procedure Eater Methodology</p>
+  </header>
+  <section id="summary" class="section">
+  <h2>Executive Summary</h2>
+  <p class="description">This report analyzes Clearview Retail Bank plc's end-to-end Retail Banking Complaints Management SOP [1], a high-volume, compliance-heavy process handling 50,000+ monthly complaints across five channels [2]. Seven distinct AI use cases were identified, spanning intake triage, cross-system evidence gathering, policy-grounded redress calculation, resolution drafting, vulnerable-customer protection, SLA/deadline monitoring, and audit-trail assurance. The top opportunity is an intake triage assistant that addresses the 40% first-pass mis-routing rate and the frequent failure to detect vulnerable customers at intake [3]. The recommended next step is to use this report as context input for `eaef-blueprint-generator` to design the agentic workflow for the top-priority use cases, respecting the mandatory human-in-the-loop hard-stops the SOP defines [4].</p>
+  <p class="meta"><strong>Date:</strong> 2026-11-25</p>
+  <p class="meta"><strong>Analyzed by:</strong> IBM Consulting — Procedure Eater Methodology</p>
+  <div class="stats-grid">
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Use Cases</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Policy Areas</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Stakeholders</span></div>
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">Systems</span></div>
+    <div class="stat"><span class="stat-num">7</span><span class="stat-label">Prioritized Items</span></div>
+    <div class="stat"><span class="stat-num">#1</span><span class="stat-label">Top Priority</span></div>
+  </div>
+  <div class="zone-bar-wrap">
+    <p class="bar-label">Complexity Distribution</p>
+    <div class="zone-bar">
+      <div class="zone-seg zone-green" style="width:14%">1 Low</div>
+      <div class="zone-seg zone-amber" style="width:71%">5 Med</div>
+      <div class="zone-seg zone-red" style="width:14%">1 High</div>
+    </div>
+  </div>
+</section>
+  <section id="executive-summary" class="section phase-section">
+      <h2 class="phase-title">Executive Summary</h2>
+      <p>This report analyzes Clearview Retail Bank plc's end-to-end Retail Banking Complaints Management SOP [1], a high-volume, compliance-heavy process handling 50,000+ monthly complaints across five channels [2]. Seven distinct AI use cases were identified, spanning intake triage, cross-system evidence gathering, policy-grounded redress calculation, resolution drafting, vulnerable-customer protection, SLA/deadline monitoring, and audit-trail assurance. The top opportunity is an intake triage assistant that addresses the 40% first-pass mis-routing rate and the frequent failure to detect vulnerable customers at intake [3]. The recommended next step is to use this report as context input for `eaef-blueprint-generator` to design the agentic workflow for the top-priority use cases, respecting the mandatory human-in-the-loop hard-stops the SOP defines [4].</p><br/><br/><br/></section><section id="1-policy-analysis" class="section phase-section">
+      <h2 class="phase-title">1. Policy Analysis</h2>
+      <div id="key-policy-areas-requirements" class="subsection">
+        <h3>Key Policy Areas &amp; Requirements</h3>
+        <div class="table-wrap"><table><thead><tr><th>Policy Area</th><th>Core Requirements</th></tr></thead><tbody><tr class=""><td>Complaint Intake &amp; Routing</td><td>Log all complaints in the CRM system; route to the correct team on first triage; identify vulnerable customers at intake [5]</td></tr><tr class="alt"><td>Evidence Gathering &amp; Investigation</td><td>Query core banking, card, CRM, and interaction-recording systems to assemble case evidence [6]</td></tr><tr class=""><td>Policy Lookup &amp; Redress Calculation</td><td>Apply FCA DISP rules and historical precedents to calculate consistent compensation; follow the redress payout scale [7]</td></tr><tr class="alt"><td>Approval &amp; Resolution</td><td>Issue resolution within statutory deadlines; apply the delegated redress approval matrix by role [8]</td></tr><tr class=""><td>Regulatory Compliance &amp; Governance</td><td>Meet FCA DISP 1.4, DISP 1.6, and Consumer Duty obligations; enforce HITL escalation hard-stops [9]</td></tr><tr class="alt"><td>Complaint Taxonomy &amp; SLA Management</td><td>Classify complaints into six issue categories; assign P1/P2/P3 SLA priority tiers [10]</td></tr></tbody></table></div></div><div id="main-stakeholder-groups" class="subsection">
+        <h3>Main Stakeholder Groups</h3>
+        <div class="table-wrap"><table><thead><tr><th>Role / Team</th><th>Responsibilities Relevant to This Procedure</th></tr></thead><tbody><tr class=""><td>Call Centre / Branch / Digital Intake Agents</td><td>Log and triage complaints across Call Centre, Branch, Mobile App, Email, and Social Media channels [11]</td></tr><tr class="alt"><td>Analysts</td><td>Gather evidence across systems, look up policy, and calculate redress up to £50 [12]</td></tr><tr class=""><td>Leads</td><td>Approve redress up to £250 under the delegated approval matrix [13]</td></tr><tr class="alt"><td>Managers</td><td>Approve redress up to £1,000 and act as supervisor on mandatory HITL approvals [14]</td></tr><tr class=""><td>Internal Ombudsman</td><td>Receives unresolved disputes for internal escalation [15]</td></tr><tr class="alt"><td>Financial Ombudsman Service (FOS)</td><td>External body receiving unresolved disputes [16]</td></tr></tbody></table></div></div><div id="pain-points-challenges" class="subsection">
+        <h3>Pain Points &amp; Challenges</h3>
+        <ul><li><strong>First-pass mis-routing</strong>: 40% of complaints are mis-routed to the wrong team on first triage, adding rework and delay [17].</li><li><strong>Vulnerable customers missed at intake</strong>: Vulnerable customers (~14% of volume) are frequently missed at intake, a direct Consumer Duty exposure [18].</li><li><strong>Manual, fragmented evidence gathering</strong>: Analysts spend 60%+ of case time manually querying multiple disconnected systems [19].</li><li><strong>Inconsistent redress</strong>: Manual searching of static PDF policy manuals for FCA DISP rules and precedents leads to inconsistent compensation payouts [20].</li><li><strong>Missed regulatory deadlines</strong>: Average resolution takes 7–10 days, missing the 3-day FCA DISP 1.4 Summary Resolution Communication window and risking the 8-week statutory deadline [21].</li><li><strong>Regulatory fine exposure</strong>: High risk of breaching the 8-week deadline exposed the bank to £12M in FCA fines in 2026 [22].</li></ul><br/><br/></div><div id="process-characteristics" class="subsection">
+        <h3>Process Characteristics</h3>
+        <div class="table-wrap"><table><thead><tr><th>Characteristic</th><th>Value</th></tr></thead><tbody><tr class=""><td>Frequency</td><td>Daily — continuous intake across five channels</td></tr><tr class="alt"><td>Volume</td><td>50,000+ complaints per month [23]</td></tr><tr class=""><td>Decision Complexity</td><td>High — regulatory adjudication, redress calculation, vulnerability assessment</td></tr><tr class="alt"><td>Manual Touchpoints</td><td>4 major manual steps: intake/routing, evidence gathering, policy lookup/redress, approval/resolution [24]</td></tr></tbody></table></div></div><div id="regulatory-compliance-considerations" class="subsection">
+        <h3>Regulatory &amp; Compliance Considerations</h3>
+        <div class="table-wrap"><table><thead><tr><th>Regulation / Framework</th><th>Constraint on Automation</th></tr></thead><tbody><tr class=""><td>FCA DISP 1.4</td><td>Summary Resolution Communication (SRC) must be issued within 3 business days for early-resolved complaints [25]</td></tr><tr class="alt"><td>FCA DISP 1.6</td><td>Statutory final response letter must be issued within 8 weeks [26]</td></tr><tr class=""><td>FCA Consumer Duty</td><td>Must identify and protect vulnerable customers across 13 vulnerability markers; vulnerable marker triggers a mandatory human review pause [27]</td></tr><tr class="alt"><td>Delegated Redress Approval Matrix</td><td>Redress authority is capped by role (Analyst £50, Lead £250, Manager £1,000); payouts over £150 require mandatory supervisor approval [28]</td></tr><tr class=""><td>HITL Escalation Hard-Stops</td><td>Mandatory human review on vulnerable marker, redress over £150, or legal threat / FCA deadline &lt; 48 hours remaining [29]</td></tr><tr class="alt"><td>External Escalation (Internal Ombudsman / FOS)</td><td>Unresolved disputes must route to the Internal Ombudsman or Financial Ombudsman Service [30]</td></tr></tbody></table></div></div></section><section id="2-use-cases" class="section phase-section">
+      <h2 class="phase-title">2. Use Cases</h2>
+      <div id="uc-1-complaint-intake-triage-assistant" class="subsection">
+        <h3>UC 1: Complaint Intake &amp; Triage Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Call Centre / Branch / Digital Intake Agent</li><li><strong>Business Purpose:</strong> Correctly classify and route incoming complaints at first touch while flagging vulnerable customers.</li><li><strong>Key Functions:</strong></li><li>Extract complaint intent and classify into the six issue categories</li><li>Assign P1/P2/P3 SLA priority tier, score sentiment, and weight channel</li><li>Flag vulnerable-customer markers for mandatory human review</li><li><strong>Frequency:</strong> Daily (50,000+ complaints per month across five channels) [31]</li><li><strong>Compliance Boundaries:</strong> A detected vulnerable-customer marker must trigger a mandatory pause for human review; the assistant cannot bypass this hard-stop [32].</li></ul><br/><br/></div><div id="uc-2-cross-system-evidence-gathering-assistant" class="subsection">
+        <h3>UC 2: Cross-System Evidence Gathering Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Analyst</li><li><strong>Business Purpose:</strong> Assemble case evidence automatically from the disconnected systems analysts currently query by hand.</li><li><strong>Key Functions:</strong></li><li>Retrieve balances, overdrafts, and fee ledger data from the core banking system (Temenos T24)</li><li>Retrieve card authorisations and chargeback data from the card system (FIS CAMS)</li><li>Pull CRM interaction logs and KYC data (Salesforce FSC) and IVR transcripts (Verint IVR)</li><li><strong>Frequency:</strong> Per case — the step that consumes 60%+ of analyst case time today [33]</li><li><strong>Compliance Boundaries:</strong> Read-only evidence retrieval; no autonomous action on customer accounts.</li></ul><br/><br/></div><div id="uc-3-policy-redress-calculation-assistant" class="subsection">
+        <h3>UC 3: Policy &amp; Redress Calculation Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Analyst</li><li><strong>Business Purpose:</strong> Calculate consistent, policy-grounded redress by applying FCA DISP rules and historical precedent.</li><li><strong>Key Functions:</strong></li><li>Ground decisions against FCA DISP rules and 2,400 historical upheld precedents [34]</li><li>Calculate redress against the payout scale (Minor £25, Moderate £200, Severe £500)</li><li>Surface the applicable approval tier from the delegated redress approval matrix</li><li><strong>Frequency:</strong> Per case</li><li><strong>Compliance Boundaries:</strong> A calculated redress payout exceeding £150 requires mandatory supervisor approval; final adjudication stays with the authorised human role [35].</li></ul><br/><br/></div><div id="uc-4-resolution-letter-drafting-assistant" class="subsection">
+        <h3>UC 4: Resolution Letter Drafting Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Analyst</li><li><strong>Business Purpose:</strong> Draft empathic, legally precise resolution letters to accelerate response within statutory windows.</li><li><strong>Key Functions:</strong></li><li>Generate an empathic, legally precise resolution letter</li><li>Check Straight-Through Processing eligibility (&gt;= 90% confidence and no HITL triggers)</li><li>Route to the Monitoring Workbench or dispatch via the notification service</li><li><strong>Frequency:</strong> Per case</li><li><strong>Compliance Boundaries:</strong> STP only when confidence &gt;= 90% and no HITL trigger is present; letters affected by any hard-stop must go to human review [36].</li></ul><br/><br/></div><div id="uc-5-vulnerable-customer-protection-assistant" class="subsection">
+        <h3>UC 5: Vulnerable Customer Protection Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Analyst / Manager</li><li><strong>Business Purpose:</strong> Detect and protect vulnerable customers across the Consumer Duty vulnerability markers at every stage.</li><li><strong>Key Functions:</strong></li><li>Screen complaints against the 13 Consumer Duty vulnerability markers</li><li>Raise a mandatory human-review pause when a marker is detected</li><li>Tag the case so downstream agents respect the vulnerability hold</li><li><strong>Frequency:</strong> Daily (~14% of complaint volume involves vulnerable customers) [37]</li><li><strong>Compliance Boundaries:</strong> Vulnerable-customer handling is a mandatory human-in-the-loop hard-stop; the assistant may flag but must never adjudicate autonomously [38].</li></ul><br/><br/></div><div id="uc-6-sla-statutory-deadline-monitoring-assistant" class="subsection">
+        <h3>UC 6: SLA &amp; Statutory Deadline Monitoring Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Lead / Manager</li><li><strong>Business Purpose:</strong> Monitor cases against SLA tiers and FCA statutory deadlines to prevent breaches.</li><li><strong>Key Functions:</strong></li><li>Track each case against its P1 (4h), P2 (24h), or P3 (72h) SLA turnaround [39]</li><li>Alert on the DISP 1.4 3-day SRC window and the DISP 1.6 8-week final-response deadline</li><li>Escalate when an FCA deadline has less than 48 hours remaining</li><li><strong>Frequency:</strong> Continuous / daily</li><li><strong>Compliance Boundaries:</strong> An FCA deadline under 48 hours remaining is a mandatory HITL escalation hard-stop [40].</li></ul><br/><br/></div><div id="uc-7-audit-trail-compliance-assurance-assistant" class="subsection">
+        <h3>UC 7: Audit Trail &amp; Compliance Assurance Assistant</h3>
+        <ul><li><strong>Target Persona:</strong> Manager / Compliance</li><li><strong>Business Purpose:</strong> Maintain a tamper-proof record of every automated decision for regulatory defensibility.</li><li><strong>Key Functions:</strong></li><li>Write a tamper-proof audit trail of agent actions and decisions</li><li>Record which HITL hard-stops fired and how they were resolved</li><li>Preserve evidence linking each redress decision to its policy/precedent basis</li><li><strong>Frequency:</strong> Per case</li><li><strong>Compliance Boundaries:</strong> The audit log records human decisions; it does not make them.</li></ul><br/><br/><br/></div></section><section id="3-system-tool-requirements" class="section phase-section">
+      <h2 class="phase-title">3. System &amp; Tool Requirements</h2>
+      <div id="per-use-case-requirements" class="subsection">
+        <h3>Per-Use-Case Requirements</h3>
+        
+<h4>UC 1: Complaint Intake &amp; Triage Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Salesforce FSC CRM</td></tr><tr class="alt"><td>Data Sources</td><td>Inbound complaints across Call Centre, Branch, Mobile App, Email, Social Media</td></tr><tr class=""><td>Tool Access Required</td><td>CRM read/write for logging and routing; channel intake feeds</td></tr><tr class="alt"><td>Integration Complexity</td><td>Medium — multi-channel ingestion and CRM write-back, plus vulnerability flagging logic</td></tr><tr class=""><td>Notes</td><td>40% first-pass mis-routing today; vulnerable customers (~14%) frequently missed at intake</td></tr></tbody></table></div>
+<h4>UC 2: Cross-System Evidence Gathering Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Temenos T24 Core Banking, FIS CAMS, Salesforce FSC, Verint IVR</td></tr><tr class="alt"><td>Data Sources</td><td>T24 balances/overdrafts/fee ledgers (90-day transactions/fees), CAMS card authorisations/chargebacks, FSC interaction logs/KYC, Verint call transcripts</td></tr><tr class=""><td>Tool Access Required</td><td>Read access to four systems via MCP tool `secure-query-executor`</td></tr><tr class="alt"><td>Integration Complexity</td><td>High — four disconnected systems, mix of structured data and call transcripts</td></tr><tr class=""><td>Notes</td><td>Consumes 60%+ of analyst case time in the current manual process</td></tr></tbody></table></div>
+<h4>UC 3: Policy &amp; Redress Calculation Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Context Studio knowledge graph (FCA DISP rules, historical precedents)</td></tr><tr class="alt"><td>Data Sources</td><td>FCA DISP rules; 2,400 historical upheld precedents; redress payout scale</td></tr><tr class=""><td>Tool Access Required</td><td>Knowledge-graph query via MCP tool `context-broker-hybrid-query`</td></tr><tr class="alt"><td>Integration Complexity</td><td>Medium — knowledge-graph grounding plus approval-matrix lookup</td></tr><tr class=""><td>Notes</td><td>Replaces manual search of static PDF policy manuals that caused inconsistent payouts</td></tr></tbody></table></div>
+<h4>UC 4: Resolution Letter Drafting Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Salesforce FSC CRM; Monitoring Workbench</td></tr><tr class="alt"><td>Data Sources</td><td>Case evidence and redress decision from UC 2 and UC 3</td></tr><tr class=""><td>Tool Access Required</td><td>`audit-logger` (write), `notification-service` (dispatch), Monitoring Workbench routing</td></tr><tr class="alt"><td>Integration Complexity</td><td>Medium — generation plus STP eligibility gating and routing</td></tr><tr class=""><td>Notes</td><td>STP requires &gt;= 90% confidence and no HITL triggers; else routed to human review</td></tr></tbody></table></div>
+<h4>UC 5: Vulnerable Customer Protection Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Salesforce FSC CRM (KYC / vulnerability markers)</td></tr><tr class="alt"><td>Data Sources</td><td>13 Consumer Duty vulnerability markers; intake and CRM data</td></tr><tr class=""><td>Tool Access Required</td><td>CRM read; case-flag write to enforce the mandatory review pause</td></tr><tr class="alt"><td>Integration Complexity</td><td>Medium — marker detection logic with mandatory hold enforcement</td></tr><tr class=""><td>Notes</td><td>~14% of volume; a marker is a mandatory human-in-the-loop hard-stop</td></tr></tbody></table></div>
+<h4>UC 6: SLA &amp; Statutory Deadline Monitoring Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Salesforce FSC CRM; Monitoring Workbench</td></tr><tr class="alt"><td>Data Sources</td><td>Case timestamps, SLA priority tiers, FCA DISP deadline clocks</td></tr><tr class=""><td>Tool Access Required</td><td>CRM read; alerting/escalation via `notification-service`</td></tr><tr class="alt"><td>Integration Complexity</td><td>Low — timer and threshold monitoring over existing case data</td></tr><tr class=""><td>Notes</td><td>Must track P1/P2/P3 SLAs plus DISP 1.4 (3-day) and DISP 1.6 (8-week) windows</td></tr></tbody></table></div>
+<h4>UC 7: Audit Trail &amp; Compliance Assurance Assistant</h4><div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody><tr class=""><td>Systems of Record</td><td>Tamper-proof audit store</td></tr><tr class="alt"><td>Data Sources</td><td>Agent actions, decisions, HITL resolutions, policy/precedent basis</td></tr><tr class=""><td>Tool Access Required</td><td>`audit-logger` (write-append)</td></tr><tr class="alt"><td>Integration Complexity</td><td>Medium — immutable logging with regulatory retention requirements</td></tr><tr class=""><td>Notes</td><td>Provides regulatory defensibility for automated and human decisions</td></tr></tbody></table></div></div><div id="cross-cutting-system-requirements" class="subsection">
+        <h3>Cross-Cutting System Requirements</h3>
+        <div class="table-wrap"><table><thead><tr><th>System</th><th>Use Cases Served</th><th>Access Type</th><th>Notes</th></tr></thead><tbody><tr class=""><td>Salesforce FSC CRM</td><td>UC 1, 2, 4, 5, 6</td><td><span class="badge badge-amber">Read/Write</span></td><td>Interaction logs, KYC, routing, case flags; central system of record</td></tr><tr class="alt"><td>Temenos T24 Core Banking</td><td>UC 2</td><td><span class="badge badge-green">Read</span></td><td>Balances, overdrafts, fee ledgers (90-day window)</td></tr><tr class=""><td>FIS CAMS</td><td>UC 2</td><td><span class="badge badge-green">Read</span></td><td>Card authorisations and chargebacks</td></tr><tr class="alt"><td>Verint IVR</td><td>UC 2</td><td><span class="badge badge-green">Read</span></td><td>Call recordings and transcripts</td></tr><tr class=""><td>Context Studio knowledge graph</td><td>UC 3</td><td><span class="badge badge-green">Read</span></td><td>FCA DISP rules and 2,400 historical upheld precedents</td></tr><tr class="alt"><td>Monitoring Workbench</td><td>UC 4, 6</td><td><span class="badge badge-amber">Read/Write</span></td><td>Human-review routing destination</td></tr><tr class=""><td>`audit-logger` (audit store)</td><td>UC 4, 7</td><td><span class="badge badge-amber">Write</span></td><td>Tamper-proof audit trail</td></tr><tr class="alt"><td>`notification-service`</td><td>UC 4, 6</td><td><span class="badge badge-amber">Write</span></td><td>Resolution dispatch and deadline alerts</td></tr></tbody></table></div></div><div id="legacy-undocumented-systems-requiring-discovery" class="subsection">
+        <h3>Legacy / Undocumented Systems Requiring Discovery</h3>
+        <ul><li><strong>Static PDF policy manuals</strong>: The AS-IS policy lookup relies on static PDF manuals rather than a structured source; their content must be reconciled with the Context Studio knowledge graph during discovery.</li><li><strong>Monitoring Workbench</strong>: Named as a routing destination but its interface, access model, and data contract are not specified in the SOP — requires discovery.</li><li><strong>Audit store behind `audit-logger`</strong>: The tamper-proof store behind the `audit-logger` tool is referenced by function only; its retention and immutability guarantees need discovery.</li></ul><br/><br/><br/></div></section><section id="4-prioritization" class="section phase-section">
+      <h2 class="phase-title">4. Prioritization</h2>
+      <div id="prioritization-matrix" class="subsection">
+        <h3>Prioritization Matrix</h3>
+        <div class="table-wrap"><table><thead><tr><th>Use Case</th><th>Frequency &amp; Volume</th><th>Complexity</th><th>Category</th><th>Rank</th></tr></thead><tbody><tr class=""><td>UC 1: Complaint Intake &amp; Triage Assistant</td><td>High — 50,000+/month, organization-wide across five channels</td><td><span class="badge badge-amber">Medium — multi-channel ingest and CRM write-back</span></td><td><span class="badge badge-essential">Essential</span></td><td>1</td></tr><tr class="alt"><td>UC 2: Cross-System Evidence Gathering Assistant</td><td>High — every case; 60%+ of analyst time</td><td><span class="badge badge-red">High — four disconnected systems, transcripts</span></td><td><span class="badge badge-opportunity">Rich Opportunity</span></td><td>2</td></tr><tr class=""><td>UC 3: Policy &amp; Redress Calculation Assistant</td><td>High — every case</td><td><span class="badge badge-amber">Medium — knowledge-graph grounding and approval-matrix lookup</span></td><td><span class="badge badge-essential">Essential</span></td><td>3</td></tr><tr class="alt"><td>UC 5: Vulnerable Customer Protection Assistant</td><td>High — ~14% of volume daily</td><td><span class="badge badge-amber">Medium — marker detection with mandatory hold</span></td><td><span class="badge badge-essential">Essential</span></td><td>4</td></tr><tr class=""><td>UC 6: SLA &amp; Statutory Deadline Monitoring Assistant</td><td>High — continuous across all open cases</td><td><span class="badge badge-green">Low — threshold/timer monitoring</span></td><td><span class="badge badge-essential">Essential</span></td><td>5</td></tr><tr class="alt"><td>UC 4: Resolution Letter Drafting Assistant</td><td>High — every case</td><td><span class="badge badge-amber">Medium — generation, STP gating, routing</span></td><td><span class="badge badge-opportunity">Rich Opportunity</span></td><td>6</td></tr><tr class=""><td>UC 7: Audit Trail &amp; Compliance Assurance Assistant</td><td>High — every case</td><td><span class="badge badge-amber">Medium — immutable logging with retention rules</span></td><td><span class="badge badge-opportunity">Rich Opportunity</span></td><td>7</td></tr></tbody></table></div></div><div id="top-3-recommended-starting-points" class="subsection">
+        <h3>Top 3 Recommended Starting Points</h3>
+        <br/><ol><li><strong>UC 1: Complaint Intake &amp; Triage Assistant</strong> — Start here because correct first-pass routing addresses the 40% mis-routing rate at the very front of a 50,000+/month process, and catching vulnerable-customer markers at intake directly reduces the Consumer Duty exposure that the current process fails on.</li><li><strong>UC 6: SLA &amp; Statutory Deadline Monitoring Assistant</strong> — Start here because it is low-complexity threshold monitoring over existing case data yet directly defends against the 8-week DISP 1.6 breaches that exposed the bank to £12M in FCA fines, making it a fast, high-value compliance win.</li><li><strong>UC 3: Policy &amp; Redress Calculation Assistant</strong> — Start here because grounding redress in FCA DISP rules and 2,400 precedents removes the inconsistency caused by manual PDF lookup, while the £150 approval hard-stop keeps adjudication safely human-in-the-loop.</li></ul><br/><br/><br/></div></section><section id="assumptions-open-questions" class="section phase-section">
+      <h2 class="phase-title">Assumptions &amp; Open Questions</h2>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Assumption or Open Question</th><th>Why It Matters</th><th>How to Resolve</th></tr></thead><tbody><tr class=""><td>1</td><td>The MCP tools (`secure-query-executor`, `context-broker-hybrid-query`, `audit-logger`, `notification-service`) and &quot;Context Studio&quot; / &quot;Monitoring Workbench&quot; are named in the SOP's To-Be section as target components, not as confirmed, available platforms.</td><td>Integration complexity and build sequencing depend on whether these exist today or are to be built.</td><td>Confirm with the client which are live vs. planned.</td></tr><tr class="alt"><td>2</td><td>The SOP names systems (Temenos T24, FIS CAMS, Salesforce FSC, Verint IVR) but not their API availability, latency, or access model.</td><td>Determines real integration effort for UC 2, the highest-complexity use case.</td><td>Technical discovery with the platform owners for each system.</td></tr><tr class=""><td>3</td><td>The &quot;Internal Ombudsman&quot; is referenced as an escalation target but its team structure and handoff interface are not described.</td><td>Affects the external-escalation path in the To-Be workflow.</td><td>Clarify ownership and handoff process with the client.</td></tr><tr class="alt"><td>4</td><td>The £12M FCA fine figure is stated for 2026 as a risk exposure, not a confirmed penalty.</td><td>Affects the business-case framing for prioritization.</td><td>Confirm actual vs. projected exposure with compliance.</td></tr></tbody></table></div></section><section id="recommended-next-steps" class="section phase-section">
+      <h2 class="phase-title">Recommended Next Steps</h2>
+      <ol><li>Review use cases with client stakeholders and validate prioritization</li><li>Use this report as context input for `eaef-blueprint-generator` to design EAEF agentic workflows for the top-priority use cases</li><li>For existing blueprints: use this report as context input for `eaef-blueprint-customization`</li></ul><br/><br/></section>
+  <footer class="footer">IBM Confidential | IBM Consulting — AI Integration Services | EAEF Process Analysis Report | November 2026</footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const navItems = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('.section, .subsection, .subsubsection');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector('.nav-item[href="#'+id+'"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+  sections.forEach(s => { if(s.id) observer.observe(s); });
+});
+</script>
+</body>
+</html>

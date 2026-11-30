@@ -1,0 +1,37 @@
+@use '@carbon/react';
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+
+body { margin: 0; background: $background; }
+.page { padding: $spacing-06; max-width: 1584px; margin: 0 auto; }
+.page h1 { margin-bottom: $spacing-05; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: $spacing-05; margin-bottom: $spacing-06; }
+.kpi { background: $layer-01; padding: $spacing-05; border-top: 3px solid $border-strong-01; }
+.kpi.warn { border-top-color: #f1c21b; }
+.kpi.danger { border-top-color: #da1e28; }
+.kpi .value { font-size: 2.25rem; font-weight: 300; line-height: 1.2; }
+.kpi .caption { color: $text-secondary; font-size: 0.75rem; }
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: $spacing-04; margin-bottom: $spacing-05; align-items: end; }
+.row-gap { display: flex; gap: $spacing-04; flex-wrap: wrap; align-items: center; }
+.two-col { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: $spacing-05; }
+@media (max-width: 1056px) { .two-col { grid-template-columns: 1fr; } }
+.card { background: $layer-01; padding: $spacing-05; margin-bottom: $spacing-05; }
+.card h3 { margin-bottom: $spacing-04; }
+.muted { color: $text-secondary; }
+.mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; word-break: break-all; }
+.complaint-text { white-space: pre-wrap; background: $layer-02; padding: $spacing-04; border-left: 3px solid $border-strong-01; }
+.letter-editor { background: #fff; color: #161616; border: 1px solid $border-strong-01; min-height: 260px; padding: $spacing-05; }
+.letter-editor .ProseMirror { outline: none; min-height: 230px; }
+.letter-editor .ProseMirror p { margin-bottom: 0.75rem; }
+.letter-editor .ProseMirror h3 { margin: 1rem 0 0.5rem; }
+.toolbar { display: flex; gap: $spacing-03; margin-bottom: $spacing-03; }
+.step-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: $spacing-04; }
+.step { background: $layer-02; padding: $spacing-04; border-left: 4px solid $border-subtle-01; }
+.step.completed { border-left-color: #24a148; }
+.step.paused { border-left-color: #f1c21b; }
+.step.pending { opacity: 0.55; }
+.step.skipped { border-left-color: #8d8d8d; }
+.step .id { font-weight: 600; }
+.hash-row { border-bottom: 1px solid $border-subtle-01; padding: $spacing-04 0; }
+.stack > * + * { margin-top: $spacing-04; }
+.gap-top { margin-top: $spacing-05; }

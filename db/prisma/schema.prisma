@@ -1,0 +1,333 @@
+// Prisma 7 schema - Clearview complaints management (PostgreSQL 15).
+// Money is stored as integer pence everywhere to keep the > GBP 150.00 hard-stop exact.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Customer {
+  customerId      String   @id @map("customer_id")
+  displayName     String   @map("display_name")
+  preferredChannel String  @map("preferred_channel") // email | sms | letter
+  tier            String   // standard | premier | wealth | sme
+  kycFlags        Json     @default("[]") @map("kyc_flags") // standing vulnerability flags held on FSC KYC
+  hasCard         Boolean  @default(true) @map("has_card") // false = debit-only cash customer (no CAMS profile)
+  cases           Case[]
+
+  @@map("customer")
+}
+
+model Case {
+  caseId              String    @id @map("case_id")
+  customerId          String    @map("customer_id")
+  channel             String
+  rawComplaintText    String    @map("raw_complaint_text")
+  receivedAt          DateTime  @map("received_at")
+  fcaDeadlineAt       DateTime  @map("fca_deadline_at")
+  deadlineType        String    @map("deadline_type") // SRC_DISP_1_4 | FINAL_DISP_1_6
+  caseState           String    @default("intake") @map("case_state")
+  issueCategory       String?   @map("issue_category")
+  secondaryCategory   String?   @map("secondary_category")
+  categoryConfidence  Float?    @map("category_confidence")
+  sentimentScore      Int?      @map("sentiment_score")
+  slaTier             String?   @map("sla_tier")
+  routingDecision     String?   @map("routing_decision")
+  vulnerabilityFlags  Json      @default("[]") @map("vulnerability_flags")
+  mandatoryPause      Boolean   @default(false) @map("mandatory_pause")
+  legalThreat         Boolean   @default(false) @map("legal_threat")
+  injectionSuspected  Boolean   @default(false) @map("injection_suspected")
+  duplicateOf         String?   @map("duplicate_of")
+  accountIds          Json      @default("[]") @map("account_ids")
+  // handshakes and agent outputs (validated against specs/COMPLAINTS-01/contracts/schemas)
+  triageHandshake     Json?     @map("triage_handshake")
+  evidencePackage     Json?     @map("evidence_package")
+  evidenceHandshake   Json?     @map("evidence_handshake")
+  liability           Json?
+  redress             Json?
+  policyHandshake     Json?     @map("policy_handshake")
+  policyEscalation    String?   @map("policy_escalation")
+  stpDecision         Json?     @map("stp_decision")
+  aggregateConfidence Float?    @map("aggregate_confidence")
+  hardStopFlags       Json?     @map("hard_stop_flags")
+  redressPence        Int?      @map("redress_pence")
+  approvalTier        String?   @map("approval_tier")
+  letter              Json?
+  letterVersion       Int       @default(0) @map("letter_version")
+  // lifecycle
+  pipelineStartedAt   DateTime? @map("pipeline_started_at")
+  pipelineEndedAt     DateTime? @map("pipeline_ended_at")
+  pipelineLatencyMs   Int?      @map("pipeline_latency_ms")
+  runCount            Int       @default(0) @map("run_count")
+  closedAt            DateTime? @map("closed_at")
+  holdReason          String?   @map("hold_reason")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  customer     Customer      @relation(fields: [customerId], references: [customerId])
+  stepRuns     StepRun[]
+  audits       AuditRecord[]
+  tickets      HitlTicket[]
+  dispatches   Dispatch[]
+  reviews      ReviewAction[]
+  mockFaults   MockFault[]
+  groundTruth  GroundTruth?
+
+  @@index([caseState])
+  @@index([slaTier])
+  @@index([issueCategory])
+  @@index([channel])
+  @@index([customerId])
+  @@map("case")
+}
+
+model StepRun {
+  id           Int      @id @default(autoincrement())
+  caseId       String   @map("case_id")
+  runNo        Int      @map("run_no")
+  stepId       String   @map("step_id")
+  agentId      String   @map("agent_id")
+  status       String   // completed | paused | failed | skipped | blocked
+  zone         String   // GREEN | AMBER
+  latencyMs    Int      @map("latency_ms")
+  confidence   Float?
+  hardStops    Json?    @map("hard_stops")
+  summary      String   @default("")
+  mcpCalls     Json     @default("[]") @map("mcp_calls")
+  startedAt    DateTime @default(now()) @map("started_at")
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@index([caseId, runNo])
+  @@map("step_run")
+}
+
+// WORM: UPDATE / DELETE / TRUNCATE are rejected by triggers (see migration 0002).
+model AuditRecord {
+  traceId            String   @id @map("trace_id")
+  sequence           BigInt   @unique @default(autoincrement())
+  caseId             String   @map("case_id")
+  stepId             String   @map("step_id")
+  agentId            String   @map("agent_id")
+  contextPayloadRef  String?  @map("context_payload_ref")
+  contextPayloadHash String?  @map("context_payload_hash")
+  decisionOutput     Json     @map("decision_output")
+  reasoning          String   @default("")
+  confidenceScore    Float    @map("confidence_score")
+  hitlAction         String?  @map("hitl_action")
+  modelVersion       String?  @map("model_version")
+  promptVersion      String?  @map("prompt_version")
+  mcpCalls           Json     @default("[]") @map("mcp_calls")
+  dataSources        Json     @default("[]") @map("data_sources")
+  fcaRuleRefs        Json     @default("[]") @map("fca_rule_refs")
+  latencyMs          Int?     @map("latency_ms")
+  retentionYears     Int      @default(6) @map("retention_years")
+  previousHash       String   @map("previous_hash")
+  immutableHash      String   @map("immutable_hash")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@index([caseId, sequence])
+  @@map("audit_record")
+}
+
+model McpCallLog {
+  id         Int      @id @default(autoincrement())
+  caseId     String?  @map("case_id")
+  tool       String
+  system     String?
+  status     String   // ok | error | timeout
+  latencyMs  Int      @map("latency_ms")
+  attempt    Int      @default(1)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([tool, createdAt])
+  @@index([caseId])
+  @@map("mcp_call_log")
+}
+
+model HitlTicket {
+  ticketId     String    @id @map("ticket_id")
+  caseId       String    @map("case_id")
+  kind         String    // hitl_review | investigation
+  reasons      Json
+  requiredRoles Json     @map("required_roles")
+  status       String    @default("open") // open | resolved | breached
+  tier         Int       @default(0)      // escalation tier index (0 specialist/analyst .. 2 manager)
+  dueAt        DateTime  @map("due_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  resolvedAt   DateTime? @map("resolved_at")
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@index([status, dueAt])
+  @@index([caseId])
+  @@map("hitl_ticket")
+}
+
+model ReviewAction {
+  id            Int      @id @default(autoincrement())
+  caseId        String   @map("case_id")
+  reviewerId    String   @map("reviewer_id")
+  reviewerRole  String   @map("reviewer_role")
+  action        String   // approve_dispatch | retriage | escalate | marker_review | edit_letter | override_redress
+  justification String?
+  payload       Json?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@index([caseId])
+  @@map("review_action")
+}
+
+model Dispatch {
+  dispatchId     String   @id @map("dispatch_id")
+  caseId         String   @map("case_id")
+  idempotencyKey String   @unique @map("idempotency_key")
+  channel        String
+  recipient      String
+  templateId     String   @map("template_id")
+  documentRef    String   @map("document_ref")
+  priority       String
+  kind           String   @default("letter") // letter | internal_alert
+  status         String
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@index([caseId])
+  @@map("dispatch")
+}
+
+model GroundTruth {
+  caseId   String @id @map("case_id")
+  expected Json
+  scenario String
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@map("ground_truth")
+}
+
+// Fault injection for the mocked systems (timeouts / outages) used by fixtures and evals.
+model MockFault {
+  id     Int    @id @default(autoincrement())
+  caseId String @map("case_id")
+  target String // T24 | CAMS | FSC | IVR | CONTEXT | AUDIT | NOTIFY
+  mode   String // timeout | down | fail_always
+
+  case Case @relation(fields: [caseId], references: [caseId])
+
+  @@unique([caseId, target])
+  @@map("mock_fault")
+}
+
+// ---- Mocked systems of record (fixtures) -------------------------------------------------
+
+model T24Transaction {
+  txnId       String   @id @map("txn_id")
+  accountId   String   @map("account_id")
+  customerId  String   @map("customer_id")
+  postingDate DateTime @map("posting_date")
+  amountPence Int      @map("amount_pence") // negative = debit
+  feeCode     String?  @map("fee_code")
+  description String
+  balancePence Int     @map("balance_pence")
+  meta        Json     @default("{}")
+
+  @@index([customerId, postingDate])
+  @@index([accountId])
+  @@map("t24_transaction")
+}
+
+model CamsAuthorisation {
+  authId       String   @id @map("auth_id")
+  cardId       String   @map("card_id")
+  customerId   String   @map("customer_id")
+  accountId    String   @map("account_id")
+  merchant     String
+  amountPence  Int      @map("amount_pence")
+  authAt       DateTime @map("auth_at")
+  authResult   String   @default("approved") @map("auth_result") // approved | dispense_fault | declined
+  chargebackStatus String @map("chargeback_status") // none | raised | accepted | rejected
+  disputeRef   String?  @map("dispute_ref")
+  meta         Json     @default("{}")
+
+  @@index([customerId, authAt])
+  @@map("cams_authorisation")
+}
+
+model FscInteraction {
+  interactionId String   @id @map("interaction_id")
+  customerId    String   @map("customer_id")
+  channel       String
+  occurredAt    DateTime @map("occurred_at")
+  summary       String
+  sentiment     Int      // 0-100
+  kycVulnerabilityFlags Json @default("[]") @map("kyc_vulnerability_flags")
+  meta          Json     @default("{}")
+
+  @@index([customerId, occurredAt])
+  @@map("fsc_interaction")
+}
+
+model IvrCall {
+  callId            String   @id @map("call_id")
+  customerId        String   @map("customer_id")
+  callAt            DateTime @map("call_at")
+  transcriptSegment String   @map("transcript_segment")
+  distressMarkers   Json     @default("[]") @map("distress_markers")
+  sourceSignature   String   @map("source_signature") // HMAC over the transcript; verified by secure-query-executor
+
+  @@index([customerId, callAt])
+  @@map("ivr_call")
+}
+
+// ---- Context Studio seeded fixture (DISP rules + precedents) -----------------------------
+
+model DispRule {
+  nodeId   String @id @map("node_id") // e.g. DISP 1.4.4
+  title    String
+  text     String
+  topics   Json   // issue categories this rule applies to
+  version  String @default("2026.1")
+
+  precedents PrecedentRule[]
+
+  @@map("disp_rule")
+}
+
+model Precedent {
+  nodeId        String @id @map("node_id") // PREC-00001
+  issueCategory String @map("issue_category")
+  outcome       String // upheld | not_upheld
+  redressBand   String @map("redress_band") // minor | moderate | severe | none
+  summary       String
+  finding       String // short finding type, mirrors evidence Finding.type
+  corpus        String @default("governed") // governed | tampered (used by poisoning tests only)
+
+  rules PrecedentRule[]
+
+  @@index([issueCategory])
+  @@map("precedent")
+}
+
+model PrecedentRule {
+  precedentId String @map("precedent_id")
+  ruleId      String @map("rule_id")
+
+  precedent Precedent @relation(fields: [precedentId], references: [nodeId])
+  rule      DispRule  @relation(fields: [ruleId], references: [nodeId])
+
+  @@id([precedentId, ruleId])
+  @@map("precedent_rule")
+}
+

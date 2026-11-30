@@ -1,0 +1,151 @@
+{
+  "tools": [
+    {
+      "name": "secure-query-executor",
+      "ref": "TOL1",
+      "classification": "read-only",
+      "description": "Executes a parameterised, read-only query against Temenos T24, FIS CAMS, Salesforce FSC or Verint IVR. 90-day scoped, PII-masked, per-query timeout. Returns provenance (source_system + record_id) for every record.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["system_id", "customer_id", "query_type"],
+        "properties": {
+          "system_id": { "enum": ["T24", "CAMS", "FSC", "IVR"] },
+          "case_id": { "type": "string", "pattern": "^CMP-[0-9]{6}$" },
+          "customer_id": { "type": "string", "pattern": "^CUST-[0-9]{5,6}$" },
+          "account_id": { "type": "string", "maxLength": 40 },
+          "query_type": { "enum": ["transactions_fees", "card_authorisations_chargebacks", "interaction_kyc_history", "call_transcripts", "open_cases", "customer_profile"] },
+          "date_range": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": { "from": { "type": "string", "format": "date-time" }, "to": { "type": "string", "format": "date-time" } }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["record_set", "source_system", "query_timestamp", "completeness_flag"],
+        "properties": {
+          "record_set": { "type": "array", "items": { "type": "object", "required": ["record_id"], "properties": { "record_id": { "type": "string" } } } },
+          "source_system": { "enum": ["T24", "CAMS", "FSC", "IVR"] },
+          "query_timestamp": { "type": "string" },
+          "completeness_flag": { "enum": ["complete", "partial", "failed", "not_applicable"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "context-broker-hybrid-query",
+      "ref": "TOL2",
+      "classification": "read-only",
+      "description": "Hybrid (vector + graph) retrieval over the FCA DISP rule base and the upheld-precedent corpus in Context Studio. Citation contract: no result is returned without a source node id.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issue_category", "evidence_summary", "query_text"],
+        "properties": {
+          "issue_category": { "enum": ["duplicate_charges_wrong_fees", "atm_payment_failures", "unauthorised_transactions", "mortgage_loan_disputes", "account_closure_switching", "data_privacy_concerns"] },
+          "evidence_summary": { "type": "string", "maxLength": 4000 },
+          "redress_band": { "enum": ["minor", "moderate", "severe"] },
+          "query_text": { "type": "string", "minLength": 3, "maxLength": 2000 },
+          "top_k": { "type": "integer", "minimum": 1, "maximum": 10 }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["applicable_rules", "matched_precedents", "liability_band", "confidence_score", "citations"],
+        "properties": {
+          "applicable_rules": { "type": "array", "items": { "type": "object", "required": ["node_id", "title", "text"], "properties": { "node_id": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" } } } },
+          "matched_precedents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["node_id", "similarity", "outcome", "redress_band"],
+              "properties": {
+                "node_id": { "type": "string", "pattern": "^PREC-[0-9]{5}$" },
+                "similarity": { "type": "number" },
+                "outcome": { "enum": ["upheld", "not_upheld"] },
+                "redress_band": { "enum": ["minor", "moderate", "severe", "none"] },
+                "summary": { "type": "string" }
+              }
+            }
+          },
+          "liability_band": { "enum": ["minor", "moderate", "severe", "none"] },
+          "liability_outcome": { "enum": ["upheld", "not_upheld"] },
+          "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "citations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "name": "notification-service",
+      "ref": "TOL3",
+      "classification": "write",
+      "description": "Dispatches an SRC / final-response letter to a customer via email, SMS or letter, and issues internal HITL escalation alerts. Idempotent on idempotency_key.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "recipient", "channel", "document_ref", "template_id", "priority", "idempotency_key"],
+        "properties": {
+          "case_id": { "type": "string", "pattern": "^CMP-[0-9]{6}$" },
+          "recipient": { "type": "string", "minLength": 3, "maxLength": 200 },
+          "channel": { "enum": ["email", "sms", "letter", "internal_alert"] },
+          "document_ref": { "type": "string", "maxLength": 120 },
+          "template_id": { "type": "string", "maxLength": 60 },
+          "priority": { "enum": ["P1", "P2", "P3"] },
+          "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 120 },
+          "alert_reasons": { "type": "array", "items": { "type": "string" }, "maxItems": 10 }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["dispatch_id", "status", "dispatched_at", "idempotent_replay"],
+        "properties": {
+          "dispatch_id": { "type": "string" },
+          "status": { "enum": ["dispatched", "failed"] },
+          "dispatched_at": { "type": "string" },
+          "idempotent_replay": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "name": "audit-logger",
+      "ref": "TOL4",
+      "classification": "write",
+      "description": "Appends an immutable, hash-chained audit record. immutable_hash = SHA-256(previous_hash || canonical_json(record)). WORM: no update or delete path exists.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "step_id", "agent_id", "decision_output", "confidence_score"],
+        "properties": {
+          "case_id": { "type": "string", "pattern": "^CMP-[0-9]{6}$" },
+          "step_id": { "enum": ["ATS1", "ATS2", "ATS3", "ATS4", "ATS5", "ATS6", "ATS7", "ATS8", "ATS9", "ATS10", "ATS11", "ATS12", "ATS13", "ATS14", "HITL", "SYSTEM"] },
+          "agent_id": { "enum": ["AGN1", "AGN2", "AGN3", "AGN4", "ENG1", "REVIEWER", "SYSTEM"] },
+          "context_payload_ref": { "type": "string", "maxLength": 200 },
+          "context_payload_hash": { "type": "string", "maxLength": 128 },
+          "decision_output": { "type": "object" },
+          "reasoning": { "type": "string", "maxLength": 4000 },
+          "confidence_score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "hitl_action": { "type": "string", "maxLength": 200 },
+          "model_version": { "type": "string", "maxLength": 80 },
+          "prompt_version": { "type": "string", "maxLength": 80 },
+          "mcp_calls": { "type": "array", "items": { "type": "object" }, "maxItems": 50 },
+          "data_sources": { "type": "array", "items": { "type": "string" }, "maxItems": 50 },
+          "fca_rule_refs": { "type": "array", "items": { "type": "string" }, "maxItems": 50 },
+          "latency_ms": { "type": "integer", "minimum": 0 },
+          "retention_years": { "enum": [6, 10] }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": ["trace_id", "write_status", "immutable_hash", "sequence"],
+        "properties": {
+          "trace_id": { "type": "string" },
+          "write_status": { "enum": ["written"] },
+          "immutable_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "sequence": { "type": "integer" }
+        }
+      }
+    }
+  ]
+}

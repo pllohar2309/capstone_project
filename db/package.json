@@ -1,0 +1,38 @@
+﻿{
+  "name": "@clearview/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./domain": { "types": "./dist/domain.d.ts", "default": "./dist/domain.js" },
+    "./fixtures": { "types": "./dist/fixtures/build-fixtures.d.ts", "default": "./dist/fixtures/build-fixtures.js" },
+    "./corpus": { "types": "./dist/fixtures/corpus.d.ts", "default": "./dist/fixtures/corpus.js" },
+    "./rng": { "types": "./dist/fixtures/rng.d.ts", "default": "./dist/fixtures/rng.js" }
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "migrate": "node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate deploy",
+    "migrate:dev": "node --env-file-if-exists=../.env ../node_modules/prisma/build/index.js migrate dev",
+    "fixtures": "tsx --env-file-if-exists=../.env src/fixtures/build-fixtures.ts",
+    "seed": "tsx --env-file-if-exists=../.env src/seed.ts",
+    "postgres": "node --env-file-if-exists=../.env scripts/dev-postgres.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "15.20.0-beta.19",
+    "prisma": "7.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

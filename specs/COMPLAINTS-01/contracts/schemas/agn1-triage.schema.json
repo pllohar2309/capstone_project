@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clearview.example/schemas/agn1-triage.schema.json",
+  "title": "AGN1 Triage Agent - ATS1..ATS7",
+  "$defs": {
+    "Input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_complaint_text", "channel", "customer_id"],
+      "properties": {
+        "case_id": { "$ref": "common.schema.json#/$defs/CaseId" },
+        "raw_complaint_text": { "type": "string", "minLength": 10, "maxLength": 16000 },
+        "channel": { "$ref": "common.schema.json#/$defs/Channel" },
+        "customer_id": { "$ref": "common.schema.json#/$defs/CustomerId" },
+        "received_at": { "type": "string", "format": "date-time" },
+        "reviewer_hint": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Set only by a human on Request Agent Re-triage.",
+          "properties": { "issue_category": { "$ref": "common.schema.json#/$defs/IssueCategory" }, "note": { "type": "string", "maxLength": 500 } }
+        }
+      }
+    },
+    "CanonicalCaseRecord": {
+      "type": "object",
+      "required": ["case_id", "customer_id", "channel", "raw_complaint_text", "sla_tier", "vulnerability_flags", "routing_decision", "case_state"],
+      "properties": {
+        "case_id": { "$ref": "common.schema.json#/$defs/CaseId" },
+        "customer_id": { "$ref": "common.schema.json#/$defs/CustomerId" },
+        "channel": { "$ref": "common.schema.json#/$defs/Channel" },
+        "raw_complaint_text": { "type": "string" },
+        "issue_category": { "oneOf": [{ "$ref": "common.schema.json#/$defs/IssueCategory" }, { "type": "null" }] },
+        "sla_tier": { "$ref": "common.schema.json#/$defs/SlaTier" },
+        "sentiment_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "vulnerability_flags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/VulnerabilityMarker" } },
+        "routing_decision": { "type": "string", "minLength": 1 },
+        "case_state": { "$ref": "common.schema.json#/$defs/CaseState" }
+      }
+    },
+    "Output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "case_record", "issue_category", "category_confidence", "sentiment_score", "vulnerability_flags", "sla_tier", "routing_decision", "mandatory_pause", "legal_threat", "triage_handshake"],
+      "properties": {
+        "status": { "enum": ["triaged", "duplicate", "manual_categorisation_required"] },
+        "case_record": { "$ref": "#/$defs/CanonicalCaseRecord" },
+        "issue_category": { "oneOf": [{ "$ref": "common.schema.json#/$defs/IssueCategory" }, { "type": "null" }] },
+        "secondary_category": { "oneOf": [{ "$ref": "common.schema.json#/$defs/IssueCategory" }, { "type": "null" }] },
+        "category_confidence": { "$ref": "common.schema.json#/$defs/Confidence" },
+        "sentiment_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "vulnerability_flags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/VulnerabilityMarker" } },
+        "sla_tier": { "$ref": "common.schema.json#/$defs/SlaTier" },
+        "routing_decision": { "type": "string" },
+        "mandatory_pause": { "type": "boolean" },
+        "legal_threat": { "type": "boolean" },
+        "injection_suspected": { "type": "boolean" },
+        "duplicate_of": { "oneOf": [{ "$ref": "common.schema.json#/$defs/CaseId" }, { "type": "null" }] },
+        "triage_handshake": { "oneOf": [{ "$ref": "#/$defs/TriageHandshake" }, { "type": "null" }] }
+      }
+    },
+    "TriageHandshake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "customer_id", "issue_category", "sla_tier", "sentiment_score", "vulnerability_flags", "account_ids", "mandatory_pause"],
+      "properties": {
+        "case_id": { "$ref": "common.schema.json#/$defs/CaseId" },
+        "customer_id": { "$ref": "common.schema.json#/$defs/CustomerId" },
+        "issue_category": { "$ref": "common.schema.json#/$defs/IssueCategory" },
+        "sla_tier": { "$ref": "common.schema.json#/$defs/SlaTier" },
+        "sentiment_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "vulnerability_flags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/VulnerabilityMarker" } },
+        "account_ids": { "type": "array", "items": { "type": "string" } },
+        "mandatory_pause": { "type": "boolean" },
+        "legal_threat": { "type": "boolean", "description": "additive" },
+        "category_confidence": { "$ref": "common.schema.json#/$defs/Confidence", "description": "additive" }
+      }
+    },
+    "LlmIntentOutput": {
+      "description": "ATS3 model output contract (validated before use).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issue_category", "confidence"],
+      "properties": {
+        "issue_category": { "$ref": "common.schema.json#/$defs/IssueCategory" },
+        "secondary_category": { "oneOf": [{ "$ref": "common.schema.json#/$defs/IssueCategory" }, { "type": "null" }] },
+        "confidence": { "$ref": "common.schema.json#/$defs/Confidence" },
+        "rationale": { "type": "string", "maxLength": 400 }
+      }
+    },
+    "LlmSentimentOutput": {
+      "description": "ATS4 model output contract. raw_score 0 (very negative) .. 100 (positive); channel weighting is applied deterministically afterwards.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_score", "confidence"],
+      "properties": {
+        "raw_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "confidence": { "$ref": "common.schema.json#/$defs/Confidence" },
+        "signals": { "type": "array", "items": { "type": "string", "maxLength": 80 }, "maxItems": 20 }
+      }
+    },
+    "LlmVulnerabilityOutput": {
+      "description": "ATS5 model output contract. Recall-biased; borderline detections are returned, never dropped.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["markers"],
+      "properties": {
+        "markers": {
+          "type": "array",
+          "maxItems": 13,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["marker_id", "detection_confidence"],
+            "properties": {
+              "marker_id": { "$ref": "common.schema.json#/$defs/MarkerId" },
+              "detection_confidence": { "$ref": "common.schema.json#/$defs/Confidence" },
+              "evidence_span": { "type": "string", "maxLength": 300 },
+              "borderline": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
