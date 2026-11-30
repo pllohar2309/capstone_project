@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clearview.example/schemas/agn4-draft.schema.json",
+  "title": "AGN4 Draft Agent - ATS12, ATS13, ATS14",
+  "$defs": {
+    "Input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_handshake", "vulnerability_flags", "legal_deadline_flags", "customer_profile"],
+      "properties": {
+        "policy_handshake": { "oneOf": [{ "$ref": "agn3-policy.schema.json#/$defs/PolicyHandshake" }, { "type": "null" }] },
+        "vulnerability_flags": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/VulnerabilityMarker" } },
+        "legal_deadline_flags": { "$ref": "#/$defs/LegalDeadlineFlags" },
+        "customer_profile": { "$ref": "#/$defs/CustomerProfile" },
+        "policy_escalation_reason": { "type": "string" },
+        "extra_hitl_reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "LegalDeadlineFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["legal_threat", "fca_deadline_at", "deadline_type", "hours_remaining"],
+      "properties": {
+        "legal_threat": { "type": "boolean" },
+        "fca_deadline_at": { "type": "string", "format": "date-time" },
+        "deadline_type": { "enum": ["SRC_DISP_1_4", "FINAL_DISP_1_6"] },
+        "hours_remaining": { "type": "number" }
+      }
+    },
+    "CustomerProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["customer_id", "display_name", "preferred_channel", "tier", "vulnerable"],
+      "properties": {
+        "customer_id": { "$ref": "common.schema.json#/$defs/CustomerId" },
+        "display_name": { "type": "string" },
+        "preferred_channel": { "enum": ["email", "sms", "letter"] },
+        "tier": { "enum": ["standard", "premier", "wealth", "sme"] },
+        "vulnerable": { "type": "boolean" }
+      }
+    },
+    "HitlReason": {
+      "enum": [
+        "vulnerable_marker",
+        "redress_over_150",
+        "legal_threat",
+        "fca_deadline_under_48h",
+        "confidence_below_90",
+        "policy_escalated",
+        "manual_categorisation_required",
+        "prompt_injection_suspected",
+        "letter_clause_check_failed",
+        "exceeds_delegated_authority"
+      ]
+    },
+    "StpDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stp_decision", "hard_stop_flags", "hitl_reasons", "aggregate_confidence"],
+      "properties": {
+        "stp_decision": { "enum": ["stp_dispatch", "hitl_route"] },
+        "hard_stop_flags": { "$ref": "common.schema.json#/$defs/HardStopFlags" },
+        "hitl_reasons": { "type": "array", "items": { "$ref": "#/$defs/HitlReason" } },
+        "aggregate_confidence": { "$ref": "common.schema.json#/$defs/Confidence" }
+      }
+    },
+    "ResolutionLetter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "template_id", "body", "mandatory_clauses_present"],
+      "properties": {
+        "case_id": { "$ref": "common.schema.json#/$defs/CaseId" },
+        "template_id": { "enum": ["SRC-DISP-1.4-v1", "FINAL-DISP-1.6-v1"] },
+        "body": { "type": "string", "minLength": 50, "description": "Sanitised HTML subset: p, br, strong, em, ul, ol, li, h3." },
+        "mandatory_clauses_present": { "type": "boolean" },
+        "missing_clauses": { "type": "array", "items": { "type": "string" } },
+        "version": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "DispatchResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dispatch_id", "status", "dispatched_at", "idempotency_key"],
+      "properties": {
+        "dispatch_id": { "type": "string" },
+        "status": { "enum": ["dispatched", "held", "failed"] },
+        "dispatched_at": { "type": "string", "format": "date-time" },
+        "idempotency_key": { "type": "string" }
+      }
+    },
+    "HitlTicket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ticket_id", "case_id", "kind", "reasons", "required_roles", "due_at"],
+      "properties": {
+        "ticket_id": { "type": "string" },
+        "case_id": { "$ref": "common.schema.json#/$defs/CaseId" },
+        "kind": { "enum": ["hitl_review", "investigation"] },
+        "reasons": { "type": "array", "items": { "$ref": "#/$defs/HitlReason" } },
+        "required_roles": { "type": "array", "items": { "enum": ["vulnerable_specialist", "analyst", "lead", "manager", "ops_manager"] } },
+        "due_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Output": {
+      "description": "audit_entry is absent only when the audit write failed (BR-04, AC-5.3): the dispatch is then 'held', nothing is sent and the case goes on_hold.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stp_decision"],
+      "properties": {
+        "stp_decision": { "$ref": "#/$defs/StpDecision" },
+        "resolution_letter": { "oneOf": [{ "$ref": "#/$defs/ResolutionLetter" }, { "type": "null" }] },
+        "dispatch_result": { "$ref": "#/$defs/DispatchResult" },
+        "hitl_ticket": { "$ref": "#/$defs/HitlTicket" },
+        "audit_entry": { "type": "object", "required": ["trace_id", "immutable_hash"], "properties": { "trace_id": { "type": "string" }, "immutable_hash": { "type": "string" } } }
+      },
+      "oneOf": [{ "required": ["dispatch_result"], "not": { "required": ["hitl_ticket"] } }, { "required": ["hitl_ticket"], "not": { "required": ["dispatch_result"] } }],
+      "allOf": [
+        {
+          "if": { "required": ["dispatch_result"], "properties": { "dispatch_result": { "required": ["status"], "properties": { "status": { "const": "held" } } } } },
+          "then": {},
+          "else": { "required": ["audit_entry"] }
+        }
+      ]
+    },
+    "LlmLetterOutput": {
+      "description": "ATS13 model output contract. The letter MUST state the ATS11 redress figure exactly and contain no other GBP figure.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["body", "confidence"],
+      "properties": { "body": { "type": "string", "minLength": 50 }, "confidence": { "$ref": "common.schema.json#/$defs/Confidence" } }
+    }
+  }
+}

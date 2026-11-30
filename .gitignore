@@ -1,0 +1,36 @@
+﻿# dependencies
+node_modules/
+
+# builds
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# generated
+db/src/generated/
+backend/src/generated/
+
+# local environment and secrets - never commit
+.env
+.env.*
+!.env.example
+
+# local embedded postgres data
+.pgdata/
+.dev-data/
+
+# logs / OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editor / tooling
+.vscode/
+.idea/
+.bob/
+.kit-state/
+repos/

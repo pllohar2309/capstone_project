@@ -1,0 +1,32 @@
+{
+  "name": "fde-capstone-complaints",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clearview Retail Bank - Agentic Complaints Management (4-agent swarm, 4 MCP tools, Monitoring Workbench)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.34",
+    "effect": "^3.22.5"
+  },
+  "workspaces": [
+    "db",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "db:embedded": "node db/scripts/dev-postgres.mjs",
+    "db:migrate": "npm run migrate -w db",
+    "db:seed": "npm run seed -w db",
+    "db:fixtures": "npm run fixtures -w db",
+    "backend:dev": "npm run dev -w backend",
+    "backend:build": "npm run build -w backend",
+    "frontend:dev": "npm run dev -w frontend",
+    "frontend:build": "npm run build -w frontend",
+    "eval": "npm run eval -w backend",
+    "test": "npm run test -w backend",
+    "typecheck": "npm run typecheck -w db && npm run typecheck -w backend && npm run typecheck -w frontend"
+  }
+}

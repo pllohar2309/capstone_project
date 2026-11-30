@@ -1,0 +1,134 @@
+{
+  "blueprint": {
+    "chat_id": "1795629803733-qqp6nh9",
+    "filename": "complaints-management.md",
+    "injected_at": "2026-11-25T18:36:57+00:00",
+    "project_id": "1795629802906-dw6eu5y",
+    "s3_bucket": "icaps-eaef",
+    "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/complaints-management.md",
+    "schema": "process-studio-blueprint-source-v1",
+    "sha256": "e5e3a8bc3e2c8107cccfee46e9a55cbcabf2708626abda970163e9bc12dc0968",
+    "source_type": "generated_chat_file",
+    "url": "https://icaps-eaef.s3.amazonaws.com/outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/complaints-management.md?AWSAccessKeyId=AKIAZ5TC44JQHERZ7GWU&Signature=WlYF6AnnZKGfxvIeyLl0x19rG9U%3D&Expires=1796236616"
+  },
+  "generated_files": [
+    {
+      "bytes": 3122,
+      "canonical": "README-implementation.md",
+      "filename": "README-implementation.md",
+      "payload_path": "payload/README-implementation.md",
+      "relative_path": "README-implementation.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/README-implementation.md",
+      "source_filename": "README-implementation.md",
+      "source_path": "README-implementation.md"
+    },
+    {
+      "bytes": 6825,
+      "canonical": "agent-register.md",
+      "filename": "agent-register.md",
+      "payload_path": "payload/agent-register.md",
+      "relative_path": "agent-register.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/agent-register.md",
+      "source_filename": "agent-register.md",
+      "source_path": "agent-register.md"
+    },
+    {
+      "bytes": 4616,
+      "canonical": "business-rules.md",
+      "filename": "business-rules.md",
+      "payload_path": "payload/business-rules.md",
+      "relative_path": "business-rules.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/business-rules.md",
+      "source_filename": "business-rules.md",
+      "source_path": "business-rules.md"
+    },
+    {
+      "bytes": 8777,
+      "canonical": "data-contracts.md",
+      "filename": "data-contracts.md",
+      "payload_path": "payload/data-contracts.md",
+      "relative_path": "data-contracts.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/data-contracts.md",
+      "source_filename": "data-contracts.md",
+      "source_path": "data-contracts.md"
+    },
+    {
+      "bytes": 5127,
+      "canonical": "implementation-brief.md",
+      "filename": "implementation-brief.md",
+      "payload_path": "payload/implementation-brief.md",
+      "relative_path": "implementation-brief.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/implementation-brief.md",
+      "source_filename": "implementation-brief.md",
+      "source_path": "implementation-brief.md"
+    },
+    {
+      "bytes": 3708,
+      "canonical": "integration-decisions.md",
+      "filename": "integration-decisions.md",
+      "payload_path": "payload/integration-decisions.md",
+      "relative_path": "integration-decisions.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/integration-decisions.md",
+      "source_filename": "integration-decisions.md",
+      "source_path": "integration-decisions.md"
+    },
+    {
+      "bytes": 5761,
+      "canonical": "mcp-tool-register.md",
+      "filename": "mcp-tool-register.md",
+      "payload_path": "payload/mcp-tool-register.md",
+      "relative_path": "mcp-tool-register.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/mcp-tool-register.md",
+      "source_filename": "mcp-tool-register.md",
+      "source_path": "mcp-tool-register.md"
+    },
+    {
+      "bytes": 426,
+      "canonical": "repos.yaml",
+      "filename": "repos.yaml",
+      "payload_path": "payload/repos.yaml",
+      "relative_path": "repos.yaml",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/repos.yaml",
+      "source_filename": "repos.yaml",
+      "source_path": "repos.yaml"
+    },
+    {
+      "bytes": 4641,
+      "canonical": "scope-decisions.md",
+      "filename": "scope-decisions.md",
+      "payload_path": "payload/scope-decisions.md",
+      "relative_path": "scope-decisions.md",
+      "s3_bucket": "icaps-eaef",
+      "s3_key": "outputs/teams/6b06d3247ff5ed92218640de/projects/1795629802906-dw6eu5y/chats/1795629803733-qqp6nh9/v1/scope-decisions.md",
+      "source_filename": "scope-decisions.md",
+      "source_path": "scope-decisions.md"
+    }
+  ],
+  "schema": "process-studio-implementation-payload-v2",
+  "source_contract": "method-neutral-appkit-payload",
+  "source_files": [
+    {
+      "bytes": 87846,
+      "payload_path": "payload/blueprint/blueprint.md",
+      "relative_path": "blueprint/blueprint.md",
+      "sha256": "e5e3a8bc3e2c8107cccfee46e9a55cbcabf2708626abda970163e9bc12dc0968",
+      "source_category": "backend-injected-blueprint",
+      "source_filename": "complaints-management.md"
+    },
+    {
+      "bytes": 780,
+      "payload_path": "payload/blueprint/blueprint-metadata.json",
+      "relative_path": "blueprint/blueprint-metadata.json",
+      "source_category": "backend-injected-blueprint-metadata",
+      "source_filename": "blueprint-metadata.json"
+    }
+  ]
+}

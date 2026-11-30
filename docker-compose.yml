@@ -1,0 +1,82 @@
+# Clearview complaints stack. All published ports are bound to loopback only; every service runs as a non-root user,
+# with a read-only root filesystem and all Linux capabilities dropped. Secrets come from .env (never committed).
+# Pull images with:  podman login registry.redhat.io   (or docker login)
+services:
+  db:
+    image: registry.redhat.io/rhel9/postgresql-15:latest
+    environment:
+      POSTGRESQL_USER: ${POSTGRES_USER}
+      POSTGRESQL_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRESQL_DATABASE: ${POSTGRES_DB}
+    ports: ["127.0.0.1:5432:5432"]
+    networks: [internal]
+    volumes: ["pgdata:/var/lib/pgsql/data"]
+    user: "26"
+    read_only: true
+    tmpfs: ["/tmp", "/var/run/postgresql"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["sh", "-c", "node ../node_modules/prisma/build/index.js migrate deploy --schema ../db/prisma/schema.prisma && node ../db/dist/seed.js"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    networks: [internal]
+    depends_on: { db: { condition: service_healthy } }
+    user: "1001"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      BIND_HOST: 172.28.0.10   # fixed internal address on the private network below (never a wildcard)
+      BACKEND_PORT: ${BACKEND_PORT:-4000}
+      BACKEND_API_KEY: ${BACKEND_API_KEY}
+      SESSION_SECRET: ${SESSION_SECRET}
+      IVR_SIGNING_KEY: ${IVR_SIGNING_KEY}
+      LLM_PROVIDER: ${LLM_PROVIDER:-heuristic}
+    networks: { internal: { ipv4_address: 172.28.0.10 } }
+    ports: ["127.0.0.1:${BACKEND_PORT:-4000}:${BACKEND_PORT:-4000}"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    user: "1001"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://'+process.env.BIND_HOST+':'+(process.env.BACKEND_PORT||4000)+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    environment:
+      BACKEND_URL: http://172.28.0.10:${BACKEND_PORT:-4000}
+      BACKEND_API_KEY: ${BACKEND_API_KEY}
+    networks: [internal]
+    ports: ["127.0.0.1:${FRONTEND_PORT:-3000}:3000"]
+    depends_on: { backend: { condition: service_healthy } }
+    user: "1001"
+    read_only: true
+    tmpfs: ["/tmp", "/app/frontend/.next/cache"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  internal:
+    ipam: { config: [{ subnet: 172.28.0.0/24 }] }
+
+volumes:
+  pgdata: {}

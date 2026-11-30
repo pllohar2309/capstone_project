@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clearview.example/schemas/common.schema.json",
+  "title": "Common types - Clearview complaints management",
+  "description": "Shared enums and entities. Field names are canonical (data-contracts.md).",
+  "$defs": {
+    "CaseId": { "type": "string", "pattern": "^CMP-[0-9]{6}$" },
+    "CustomerId": { "type": "string", "pattern": "^CUST-[0-9]{5,6}$" },
+    "Channel": { "enum": ["call_centre", "branch", "mobile_app", "email", "social_media"] },
+    "IssueCategory": {
+      "enum": [
+        "duplicate_charges_wrong_fees",
+        "atm_payment_failures",
+        "unauthorised_transactions",
+        "mortgage_loan_disputes",
+        "account_closure_switching",
+        "data_privacy_concerns"
+      ]
+    },
+    "SlaTier": { "enum": ["P1", "P2", "P3"] },
+    "SourceSystem": { "enum": ["T24", "CAMS", "FSC", "IVR"] },
+    "ApprovalTier": { "enum": ["analyst", "lead", "manager"] },
+    "RedressBand": { "enum": ["minor", "moderate", "severe"] },
+    "LiabilityOutcome": { "enum": ["upheld", "not_upheld"] },
+    "CaseState": {
+      "enum": [
+        "intake",
+        "triaged",
+        "evidence_assembled",
+        "policy_determined",
+        "stp_gate",
+        "dispatched",
+        "in_hitl_review",
+        "on_hold",
+        "escalated",
+        "closed"
+      ]
+    },
+    "StepId": {
+      "enum": ["ATS1", "ATS2", "ATS3", "ATS4", "ATS5", "ATS6", "ATS7", "ATS8", "ATS9", "ATS10", "ATS11", "ATS12", "ATS13", "ATS14"]
+    },
+    "AgentId": { "enum": ["AGN1", "AGN2", "AGN3", "AGN4", "ENG1"] },
+    "MarkerId": {
+      "description": "13 FCA Consumer Duty vulnerability markers (FG21/1 drivers: health, life_event, resilience, capability).",
+      "enum": [
+        "physical_disability_or_illness",
+        "mental_health_condition",
+        "cognitive_impairment",
+        "hearing_or_visual_impairment",
+        "bereavement",
+        "relationship_breakdown",
+        "job_loss_income_shock",
+        "caring_responsibilities",
+        "low_emotional_resilience",
+        "financial_difficulty_over_indebtedness",
+        "low_literacy_numeracy",
+        "limited_english_proficiency",
+        "low_digital_skills"
+      ]
+    },
+    "MarkerCategory": { "enum": ["health", "life_event", "resilience", "capability"] },
+    "ReviewerStatus": { "enum": ["pending", "confirmed", "rejected", "modified"] },
+    "VulnerabilityMarker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["marker_id", "category", "detection_confidence", "reviewer_status"],
+      "properties": {
+        "marker_id": { "$ref": "#/$defs/MarkerId" },
+        "category": { "$ref": "#/$defs/MarkerCategory" },
+        "detection_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "reviewer_status": { "$ref": "#/$defs/ReviewerStatus" },
+        "evidence_span": { "type": "string", "maxLength": 300, "description": "Quoted span that triggered detection (additive)." },
+        "source": { "enum": ["narrative", "kyc", "ivr"], "description": "Where the signal came from (additive)." },
+        "borderline": { "type": "boolean", "description": "Ambiguous detection -> flag-and-pause (BR-01)." }
+      }
+    },
+    "HardStopFlags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vulnerable_marker", "redress_over_150", "legal_or_deadline"],
+      "properties": {
+        "vulnerable_marker": { "type": "boolean" },
+        "redress_over_150": { "type": "boolean" },
+        "legal_or_deadline": { "type": "boolean" }
+      }
+    },
+    "EvidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_system", "record_id", "event_timestamp", "payload"],
+      "properties": {
+        "source_system": { "$ref": "#/$defs/SourceSystem" },
+        "record_id": { "type": "string", "minLength": 1 },
+        "event_timestamp": { "type": "string", "format": "date-time" },
+        "payload": { "type": "object" }
+      }
+    },
+    "Confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  }
+}

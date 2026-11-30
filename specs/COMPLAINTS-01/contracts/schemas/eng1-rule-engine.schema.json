@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clearview.example/schemas/eng1-rule-engine.schema.json",
+  "title": "ENG1 Deterministic Rule Engine - ATS1, ATS2, ATS6, ATS7, ATS8, ATS11, ATS12, ATS14. Never calls an LLM.",
+  "$defs": {
+    "SlaInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issue_category", "sentiment_score", "vulnerable", "legal_threat", "hours_to_deadline"],
+      "properties": {
+        "issue_category": { "$ref": "common.schema.json#/$defs/IssueCategory" },
+        "sentiment_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "vulnerable": { "type": "boolean" },
+        "legal_threat": { "type": "boolean" },
+        "hours_to_deadline": { "type": "number" }
+      }
+    },
+    "SlaOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sla_tier", "sla_hours", "rule_fired"],
+      "properties": { "sla_tier": { "$ref": "common.schema.json#/$defs/SlaTier" }, "sla_hours": { "enum": [4, 24, 72] }, "rule_fired": { "type": "string" } }
+    },
+    "RedressInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["outcome", "redress_band", "verified_loss_pence"],
+      "properties": {
+        "outcome": { "$ref": "common.schema.json#/$defs/LiabilityOutcome" },
+        "redress_band": { "oneOf": [{ "$ref": "common.schema.json#/$defs/RedressBand" }, { "type": "null" }] },
+        "verified_loss_pence": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "StpGateInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aggregate_confidence", "vulnerable_marker_present", "redress_pence", "legal_threat", "hours_to_deadline", "policy_escalated"],
+      "properties": {
+        "aggregate_confidence": { "$ref": "common.schema.json#/$defs/Confidence" },
+        "vulnerable_marker_present": { "type": "boolean" },
+        "redress_pence": { "type": "integer", "minimum": 0 },
+        "legal_threat": { "type": "boolean" },
+        "hours_to_deadline": { "type": "number" },
+        "policy_escalated": { "type": "boolean" },
+        "manual_categorisation": { "type": "boolean" },
+        "injection_suspected": { "type": "boolean" },
+        "exceeds_delegated_authority": { "type": "boolean" }
+      }
+    },
+    "StpGateOutput": { "$ref": "agn4-draft.schema.json#/$defs/StpDecision" }
+  }
+}

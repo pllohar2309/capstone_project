@@ -1,0 +1,8 @@
+schema: appkit-repos-v1
+topology: mono
+repositories:
+  - name: fde-capstone-complaints
+    role: application
+    workspace_path: repos/fde-capstone-complaints
+    source: greenfield
+    description: Single-repo Clearview complaints management agentic workflow with context-studio, process-studio, specs, agents, frontend, backend, and db directories for the four-agent swarm, four MCP tools, and Next.js Monitoring Workbench.

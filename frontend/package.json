@@ -1,0 +1,28 @@
+{
+  "name": "@clearview/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node --env-file=../.env ../node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3000",
+    "build": "node --env-file=../.env ../node_modules/next/dist/bin/next build",
+    "start": "node --env-file=../.env ../node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@carbon/icons-react": "^11.92.0",
+    "@carbon/react": "^1.121.0",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "next": "~15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~5.9.3"
+  }
+}

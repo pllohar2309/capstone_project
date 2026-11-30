@@ -1,0 +1,67 @@
+{
+  "schema": "eval-trace/v1",
+  "skill": "eaef-blueprint-generator",
+  "artefact": "complaints-management.md",
+  "artefact_hash": "e5e3a8bc3e2c8107",
+  "judge_model": "litellm:claude-opus-4-8",
+  "judge_freeform_fallbacks": 0,
+  "generation_model": null,
+  "pack_version": 1,
+  "warnings_in_score": false,
+  "score": 0.6667,
+  "counts": {
+    "PASS": 2,
+    "FAIL": 1,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "started_at": "2026-11-25T18:20:40.873749+00:00",
+  "duration_ms": 12255,
+  "results": [
+    {
+      "id": "no-hallucination",
+      "title": "No hallucinated or fabricated content",
+      "category": "accuracy",
+      "op": "hallucination",
+      "state": "FAIL",
+      "score": 1.0,
+      "threshold": 0.2,
+      "weight": 1,
+      "severity": "error",
+      "higher_is_better": false,
+      "rubric_version": "v1",
+      "reason": "The score is 1.00 because the actual output perfectly aligns with the contexts, with no contradictions present. It faithfully grounds all named entities from the source SOP for Clearview Retail Bank plc, correctly carrying through the client identity, systems (Temenos T24, FIS CAMS, Salesforce FSC, Verint IVR, Context Studio), MCP tools, the four agents, complaint volumes, the 6-category taxonomy, SLA tiers, FCA DISP rules, Consumer Duty vulnerability markers, redress scale, delegated approval matrix, and the three HITL hard-stops. It invents no unnamed systems or vendors and explicitly flags assumed figures not found in the source, demonstrating complete faithfulness to the provided context.",
+      "error": ""
+    },
+    {
+      "id": "blueprint-consistency",
+      "title": "Internally consistent across phases and with the provided context",
+      "category": "accuracy",
+      "op": "g_eval",
+      "state": "PASS",
+      "score": 0.9,
+      "threshold": 0.7,
+      "weight": 1,
+      "severity": "error",
+      "higher_is_better": true,
+      "rubric_version": "v1",
+      "reason": "The blueprint maintains strong cross-phase consistency and faithful grounding. IDs defined in Phase 1 (ATS1–14, AGN1–4, DPS1–6, TOL1–4) are referenced consistently throughout later phases with no contradictions — e.g., the four MCP tools, the four agents, and the AMBER steps (ATS5, ATS10, ATS11, ATS12) are treated uniformly across orchestration, guardrails, evals, and activation. The three HITL hard-stops from the SOP (vulnerable markers, redress > £150, legal/FCA deadline < 48h) are respected consistently in autonomy zones, guardrails, behavioral evals, adversarial evals, and the Wave 3 permanent-AMBER mandate. Source-grounded facts (50,000+ complaints, six-category taxonomy, Temenos T24/FIS CAMS/Salesforce FSC/Verint IVR, Context Studio with 2,400 precedents, £25/£200/£500 scale, Delegated Approval Matrix £50/£250/£1,000, DISP 1.4/1.6, £48 cost, £12M fines, 40% mis-routing, ~14% vulnerable) are reflected accurately. Commendably, the response explicitly flags all invented figures (reliabilities, £19, 71% STP, etc.) as assumptions rather than passing them off as client data, satisfying the no-unsupported-additions criterion.\n\nA few minor internal inconsistencies prevent a perfect score: (1) Section 3.5 states 'surgical AI insertion at the four interpretation points' but then lists six steps (ATS3, ATS4, ATS5, ATS9, ATS10, ATS13) — a mismatched count. (2) The Autonomy Zone Map says '10 are GREEN (71%)' of 14 steps, but 10/14 = 71% while 4/14 = 29% is arithmetically fine, though the narrative repeatedly conflates 'four interpretation points.' (3) Phase 6 reports STP at 71% and 'Average Resolution Time 1.4 days' current value, while the target line mixes '<2 minutes STP-eligible'; slight tension but not a hard contradiction. (4) The Target Outcome header claims '>=90% confidence straight-through processing across 50,000+ monthly complaints' which slightly overstates scope versus the eligible-only STP framing elsewhere. These are small blemishes against an otherwise highly coherent, well-referenced, source-faithful blueprint.",
+      "error": ""
+    },
+    {
+      "id": "domain-plausibility",
+      "title": "Domain plausibility and soundness (ungrounded, LLM knowledge)",
+      "category": "accuracy",
+      "op": "g_eval",
+      "state": "PASS",
+      "score": 0.9,
+      "threshold": 0.7,
+      "weight": 1,
+      "severity": "error",
+      "higher_is_better": true,
+      "rubric_version": "v1",
+      "reason": "The blueprint is highly coherent and domain-realistic for FCA-regulated UK retail banking complaints. Process steps (intake, triage, evidence gathering, DISP liability determination, redress, dispatch), roles (Vulnerable Customer Specialist, Complaints Lead, Supervisor per delegated approval matrix), and autonomy/HITL choices (mandatory hard-stops for vulnerability markers, redress > £150, and FCA deadline < 48h) are all plausible and internally consistent. Regulatory references are appropriate and correctly applied: FCA DISP 1.4 (Summary Resolution Communication 3-business-day window), DISP 1.6 (8-week final response), Consumer Duty vulnerability framework, FOS escalation rights, PCI-DSS for card data, and 6–7/10-year retention aligned to FCA record-keeping — none are fabricated or self-contradictory. Named systems (Temenos T24, FIS CAMS, Salesforce FSC, Verint IVR) are real and credibly mapped. Metrics are mostly reasonable (routing accuracy ≥95%, citation coverage 100%, p95 latency, cost-per-case reduction). Minor plausibility tensions prevent a perfect score: the FCA Consumer Duty does not define a canonical fixed list of exactly '13 vulnerability markers' (the FG21/1 framework uses 4 drivers with sub-characteristics), so the precise '13 markers' is a slight over-specification; the headline target of '>=90% confidence straight-through processing' alongside a stated STP target of only '≥60% of eligible volume' and a later 'STP ≥90% confidence' outcome target of 71%→90% is somewhat ambiguous/loosely worded; and a flat £25/£200/£500 redress scale is a simplification for real DISP redress (which is loss-based), though it is framed as a Clearview-specific SOP rule. These are acceptable client-specific assumptions under the ungrounded check and are transparently flagged in the 'Assumed figures' note. No claims contradict widely-accepted banking-compliance practice.",
+      "error": ""
+    }
+  ]
+}

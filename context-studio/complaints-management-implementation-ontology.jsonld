@@ -1,0 +1,980 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "eaef": "https://ica.ibm.com/eaef/ontology#",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "id": "@id",
+    "type": "@type",
+    "name": "schema:name",
+    "description": "schema:description",
+    "generatedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "subClassOf": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "identityKey": "eaef:identityKey",
+    "humanRef": "eaef:humanRef",
+    "attributes": "eaef:attributes",
+    "entityClass": "eaef:entityClass",
+    "semanticType": "eaef:semanticType",
+    "activityClass": "eaef:activityClass",
+    "invariant": "eaef:invariant",
+    "stepId": "eaef:stepId",
+    "eaefStepLevel": "eaef:stepLevel",
+    "eaefParentStep": "eaef:parentStep",
+    "eaefPerformer": "eaef:performer",
+    "zone": "eaef:zone",
+    "reliability": "eaef:reliability",
+    "classification": "eaef:classification",
+    "profileLevel": "eaef:profileLevel",
+    "apqcReferences": "eaef:apqcReferences",
+    "functionalBoundary": "eaef:functionalBoundary",
+    "industryCode": "eaef:industryCode",
+    "mappingPredicate": "eaef:mappingPredicate",
+    "predicateLabel": "eaef:predicateLabel",
+    "representsOperation": {
+      "@id": "eaef:representsOperation",
+      "@type": "@id"
+    },
+    "mappingKind": "eaef:mappingKind",
+    "inferenceEvidence": "eaef:inferenceEvidence",
+    "inferenceConfidence": {
+      "@id": "eaef:inferenceConfidence",
+      "@type": "xsd:decimal"
+    },
+    "containsOntology": {
+      "@id": "eaef:containsOntology",
+      "@type": "@id"
+    },
+    "containsMapping": {
+      "@id": "eaef:containsMapping",
+      "@type": "@id"
+    },
+    "importsModule": {
+      "@id": "eaef:importsModule",
+      "@type": "@id"
+    },
+    "extendsIndustry": {
+      "@id": "eaef:extendsIndustry",
+      "@type": "@id"
+    },
+    "partOfModule": {
+      "@id": "eaef:partOfModule",
+      "@type": "@id"
+    },
+    "partOf": {
+      "@id": "eaef:partOf",
+      "@type": "@id"
+    },
+    "ownedByRole": {
+      "@id": "eaef:ownedByRole",
+      "@type": "@id"
+    },
+    "hasActivity": {
+      "@id": "eaef:hasActivity",
+      "@type": "@id"
+    },
+    "implements": {
+      "@id": "eaef:implements",
+      "@type": "@id"
+    },
+    "servesOperation": {
+      "@id": "eaef:servesOperation",
+      "@type": "@id"
+    },
+    "consumes": {
+      "@id": "eaef:consumes",
+      "@type": "@id"
+    },
+    "produces": {
+      "@id": "eaef:produces",
+      "@type": "@id"
+    },
+    "governedBy": {
+      "@id": "eaef:governedBy",
+      "@type": "@id"
+    },
+    "reviewedByRole": {
+      "@id": "eaef:reviewedByRole",
+      "@type": "@id"
+    },
+    "displays": {
+      "@id": "eaef:displays",
+      "@type": "@id"
+    },
+    "performedBy": {
+      "@id": "eaef:performedBy",
+      "@type": "@id"
+    },
+    "requiresRole": {
+      "@id": "eaef:requiresRole",
+      "@type": "@id"
+    },
+    "hasInput": {
+      "@id": "eaef:hasInput",
+      "@type": "@id"
+    },
+    "hasOutput": {
+      "@id": "eaef:hasOutput",
+      "@type": "@id"
+    },
+    "hasTrigger": {
+      "@id": "eaef:hasTrigger",
+      "@type": "@id"
+    },
+    "hasDecision": {
+      "@id": "eaef:hasDecision",
+      "@type": "@id"
+    },
+    "mapsActivity": {
+      "@id": "eaef:mapsActivity",
+      "@type": "@id"
+    },
+    "mapsConcept": {
+      "@id": "eaef:mapsConcept",
+      "@type": "@id"
+    },
+    "hasState": {
+      "@id": "eaef:hasState",
+      "@type": "@id"
+    },
+    "initialState": {
+      "@id": "eaef:initialState",
+      "@type": "@id"
+    },
+    "terminalStates": {
+      "@id": "eaef:terminalStates",
+      "@type": "@id"
+    },
+    "relatesTo": {
+      "@id": "eaef:relatesTo",
+      "@type": "@id"
+    },
+    "emitsEvent": {
+      "@id": "eaef:emitsEvent",
+      "@type": "@id"
+    },
+    "from": {
+      "@id": "eaef:from",
+      "@type": "@id"
+    },
+    "to": {
+      "@id": "eaef:to",
+      "@type": "@id"
+    },
+    "via": {
+      "@id": "eaef:via",
+      "@type": "@id"
+    },
+    "precondition": "eaef:precondition",
+    "postcondition": "eaef:postcondition",
+    "ownedByAgent": {
+      "@id": "eaef:ownedByAgent",
+      "@type": "@id"
+    },
+    "usesTool": {
+      "@id": "eaef:usesTool",
+      "@type": "@id"
+    },
+    "integratesWithSystem": {
+      "@id": "eaef:integratesWithSystem",
+      "@type": "@id"
+    },
+    "consumesDataProduct": {
+      "@id": "eaef:consumesDataProduct",
+      "@type": "@id"
+    },
+    "producesDataProduct": {
+      "@id": "eaef:producesDataProduct",
+      "@type": "@id"
+    },
+    "hasControl": {
+      "@id": "eaef:hasControl",
+      "@type": "@id"
+    },
+    "hasHITLCheckpoint": {
+      "@id": "eaef:hasHITLCheckpoint",
+      "@type": "@id"
+    },
+    "hasAuditTrace": {
+      "@id": "eaef:hasAuditTrace",
+      "@type": "@id"
+    },
+    "hasContextPayload": {
+      "@id": "eaef:hasContextPayload",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "eaef:source",
+      "@type": "@id"
+    },
+    "target": {
+      "@id": "eaef:target",
+      "@type": "@id"
+    },
+    "predicate": {
+      "@id": "eaef:predicate",
+      "@type": "@id"
+    },
+    "subject": {
+      "@id": "rdf:subject",
+      "@type": "@id"
+    },
+    "rdfPredicate": {
+      "@id": "rdf:predicate",
+      "@type": "@id"
+    },
+    "object": {
+      "@id": "rdf:object",
+      "@type": "@id"
+    },
+    "relationKind": "eaef:relationKind",
+    "relationLayer": "eaef:relationLayer",
+    "visualPriority": "eaef:visualPriority",
+    "cardinality": "eaef:cardinality",
+    "directed": {
+      "@id": "eaef:directed",
+      "@type": "xsd:boolean"
+    },
+    "evidence": "eaef:evidence",
+    "confidence": {
+      "@id": "eaef:confidence",
+      "@type": "xsd:decimal"
+    },
+    "retention": "eaef:retention",
+    "reviewer": "eaef:reviewer",
+    "sla": "eaef:sla",
+    "authority": "eaef:authority",
+    "OntologyModule": "eaef:OntologyModule",
+    "DomainOntology": "eaef:DomainOntology",
+    "ProcessOntology": "eaef:ProcessOntology",
+    "ImplementationOntology": "eaef:ImplementationOntology",
+    "IndustryOntology": "eaef:IndustryOntology",
+    "FunctionIndustryProfile": "eaef:FunctionIndustryProfile",
+    "BusinessProcess": "eaef:BusinessProcess",
+    "Activity": "eaef:Activity",
+    "Role": "eaef:Role",
+    "Input": "eaef:Input",
+    "Output": "eaef:Output",
+    "BusinessRule": "eaef:BusinessRule",
+    "Trigger": "eaef:Trigger",
+    "Decision": "eaef:Decision",
+    "OntologyMapping": "eaef:OntologyMapping",
+    "Entity": "eaef:Entity",
+    "BusinessObject": "eaef:BusinessObject",
+    "DataProduct": "eaef:DataProduct",
+    "SystemOfRecord": "eaef:SystemOfRecord",
+    "MCPTool": "eaef:MCPTool",
+    "Agent": "eaef:Agent",
+    "Control": "eaef:Control",
+    "State": "eaef:State",
+    "Operation": "eaef:Operation",
+    "AuditTrace": "eaef:AuditTrace",
+    "ContextPayload": "eaef:ContextPayload",
+    "MemoryStore": "eaef:MemoryStore",
+    "HITLCheckpoint": "eaef:HITLCheckpoint",
+    "Relationship": "eaef:Relationship"
+  },
+  "@graph": [
+    {
+      "id": "eaef:complaints-management/ontology/implementation",
+      "type": "Entity",
+      "name": "Complaints Management implementation ontology",
+      "description": "Build-time and runtime implementation model grounded in the blueprint.",
+      "semanticType": "ImplementationOntology",
+      "relatesTo": []
+    },
+    {
+      "id": "eaef:complaints-management/data-product/canonical-complaint-case-record-dps1",
+      "type": "Entity",
+      "name": "Canonical Complaint Case Record DPS1",
+      "description": "Data Product: Canonical Complaint Case Record (DPS1)",
+      "semanticType": "DataProduct",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats2-validate-deduplicate-case-record",
+        "eaef:complaints-management/role/head-of-complaints-operations-dps1"
+      ],
+      "entityClass": "DataProduct",
+      "partOf": "eaef:complaints-management/ontology/implementation",
+      "ownedByRole": "eaef:complaints-management/role/head-of-complaints-operations-dps1"
+    },
+    {
+      "id": "eaef:complaints-management/data-product/customer90-day-transaction-fee-ledger-dps2",
+      "type": "Entity",
+      "name": "Customer90 Day Transaction Fee Ledger DPS2",
+      "description": "Data Product: Customer 90-Day Transaction & Fee Ledger (DPS2)",
+      "semanticType": "DataProduct",
+      "relatesTo": [
+        "eaef:complaints-management/role/head-of-core-banking-operations-dps2",
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "DataProduct",
+      "partOf": "eaef:complaints-management/ontology/implementation",
+      "ownedByRole": "eaef:complaints-management/role/head-of-core-banking-operations-dps2"
+    },
+    {
+      "id": "eaef:complaints-management/data-product/card-dispute-authorisation-record-dps3",
+      "type": "Entity",
+      "name": "Card Dispute Authorisation Record DPS3",
+      "description": "Data Product: Card Dispute & Authorisation Record (DPS3)",
+      "semanticType": "DataProduct",
+      "relatesTo": [
+        "eaef:complaints-management/role/head-of-cards-payments-dps3",
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "DataProduct",
+      "partOf": "eaef:complaints-management/ontology/implementation",
+      "ownedByRole": "eaef:complaints-management/role/head-of-cards-payments-dps3"
+    },
+    {
+      "id": "eaef:complaints-management/data-product/customer-interaction-vulnerability-profile-dps4",
+      "type": "Entity",
+      "name": "Customer Interaction Vulnerability Profile DPS4",
+      "description": "Data Product: Customer Interaction & Vulnerability Profile (DPS4)",
+      "semanticType": "DataProduct",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats5-detect-vulnerable-customer-markers",
+        "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops",
+        "eaef:complaints-management/role/consumer-duty-lead-dps4"
+      ],
+      "entityClass": "DataProduct",
+      "partOf": "eaef:complaints-management/ontology/implementation",
+      "ownedByRole": "eaef:complaints-management/role/consumer-duty-lead-dps4"
+    },
+    {
+      "id": "eaef:complaints-management/data-product/fcadisppolicy-precedent-knowledge-graph-dps5",
+      "type": "Entity",
+      "name": "FCADISP Policy Precedent Knowledge Graph DPS5",
+      "description": "Data Product: FCA DISP Policy & Precedent Knowledge Graph (DPS5)",
+      "semanticType": "DataProduct",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent",
+        "eaef:complaints-management/role/complaints-compliance-manager-dps5"
+      ],
+      "entityClass": "DataProduct",
+      "partOf": "eaef:complaints-management/ontology/implementation",
+      "ownedByRole": "eaef:complaints-management/role/complaints-compliance-manager-dps5"
+    },
+    {
+      "id": "eaef:complaints-management/data-product/tamper-proof-complaint-audit-trail-dps6",
+      "type": "Entity",
+      "name": "Tamper Proof Complaint Audit Trail DPS6",
+      "description": "Data Product: Tamper-Proof Complaint Audit Trail (DPS6)",
+      "semanticType": "DataProduct",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats14-dispatch-resolution-write-audit-trail",
+        "eaef:complaints-management/role/chief-compliance-officer-dps6"
+      ],
+      "entityClass": "DataProduct",
+      "partOf": "eaef:complaints-management/ontology/implementation",
+      "ownedByRole": "eaef:complaints-management/role/chief-compliance-officer-dps6"
+    },
+    {
+      "id": "eaef:complaints-management/system-of-record/temenos-t24-core-banking",
+      "type": "Entity",
+      "name": "Temenos T24 Core Banking",
+      "description": "System of Record: Temenos T24 Core Banking",
+      "semanticType": "SystemOfRecord",
+      "relatesTo": [
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "SystemOfRecord",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/system-of-record/fiscams",
+      "type": "Entity",
+      "name": "FISCAMS",
+      "description": "System of Record: FIS CAMS",
+      "semanticType": "SystemOfRecord",
+      "relatesTo": [
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "SystemOfRecord",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/system-of-record/salesforce-fsccrm",
+      "type": "Entity",
+      "name": "Salesforce FSCCRM",
+      "description": "System of Record: Salesforce FSC CRM",
+      "semanticType": "SystemOfRecord",
+      "relatesTo": [
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "SystemOfRecord",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/system-of-record/verint-ivr",
+      "type": "Entity",
+      "name": "Verint IVR",
+      "description": "System of Record: Verint IVR",
+      "semanticType": "SystemOfRecord",
+      "relatesTo": [
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "SystemOfRecord",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/system-of-record/context-studio",
+      "type": "Entity",
+      "name": "Context Studio",
+      "description": "System of Record: Context Studio",
+      "semanticType": "SystemOfRecord",
+      "relatesTo": [
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "SystemOfRecord",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/system-of-record/monitoring-workbench",
+      "type": "Entity",
+      "name": "Monitoring Workbench",
+      "description": "System of Record: Monitoring Workbench",
+      "semanticType": "SystemOfRecord",
+      "relatesTo": [
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "entityClass": "SystemOfRecord",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/mcp-tool/secure-query-executor-tol1",
+      "type": "Entity",
+      "name": "Secure Query Executor TOL1",
+      "description": "Executes parameterised, read-only queries against Temenos T24, FIS CAMS, Salesforce FSC, and Verint IVR to retrieve case evidence under governed access.",
+      "semanticType": "MCPTool",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats2-validate-deduplicate-case-record",
+        "eaef:complaints-management/operation/ats8-gather-multi-system-evidence"
+      ],
+      "entityClass": "MCPTool",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/mcp-tool/context-broker-hybrid-query-tol2",
+      "type": "Entity",
+      "name": "Context Broker Hybrid Query TOL2",
+      "description": "Performs hybrid vector + graph retrieval over the Context Studio FCA DISP rule base and 2,400 upheld precedents to ground liability and redress decisions.",
+      "semanticType": "MCPTool",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent"
+      ],
+      "entityClass": "MCPTool",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/mcp-tool/notification-service-tol3",
+      "type": "Entity",
+      "name": "Notification Service TOL3",
+      "description": "Dispatches resolution letters (SRC / final response) to customers via their preferred channel and issues internal HITL escalation alerts.",
+      "semanticType": "MCPTool",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops",
+        "eaef:complaints-management/operation/ats14-dispatch-resolution-write-audit-trail"
+      ],
+      "entityClass": "MCPTool",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+      "type": "Entity",
+      "name": "Audit Logger TOL4",
+      "description": "Writes immutable, tamper-proof audit records of every AI decision, context payload, confidence score, and HITL action to the Complaint Audit Trail.",
+      "semanticType": "MCPTool",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats5-detect-vulnerable-customer-markers",
+        "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent",
+        "eaef:complaints-management/operation/ats11-calculate-redress-amount",
+        "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops",
+        "eaef:complaints-management/operation/ats14-dispatch-resolution-write-audit-trail"
+      ],
+      "entityClass": "MCPTool",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/agent/triage-agent-agn1",
+      "type": "Entity",
+      "name": "Triage Agent AGN1",
+      "description": "Intake, classify, prioritise, and route each complaint correctly on first pass while flagging vulnerable customers.",
+      "semanticType": "Agent",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats1-ingest-complaint-from-channel",
+        "eaef:complaints-management/operation/ats2-validate-deduplicate-case-record",
+        "eaef:complaints-management/mcp-tool/secure-query-executor-tol1",
+        "eaef:complaints-management/operation/ats3-extract-complaint-intent-issue-category",
+        "eaef:complaints-management/operation/ats4-score-sentiment-weight-channel",
+        "eaef:complaints-management/operation/ats5-detect-vulnerable-customer-markers",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/operation/ats6-assign-sla-priority-tier",
+        "eaef:complaints-management/operation/ats7-route-case-to-owning-team"
+      ],
+      "entityClass": "Agent",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/agent/evidence-agent-agn2",
+      "type": "Entity",
+      "name": "Evidence Agent AGN2",
+      "description": "Retrieve and synthesise cross-system evidence into a coherent, timeline-ordered case evidence package.",
+      "semanticType": "Agent",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats8-gather-multi-system-evidence",
+        "eaef:complaints-management/mcp-tool/secure-query-executor-tol1",
+        "eaef:complaints-management/operation/ats9-reconcile-assemble-evidence-package"
+      ],
+      "entityClass": "Agent",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/agent/policy-agent-agn3",
+      "type": "Entity",
+      "name": "Policy Agent AGN3",
+      "description": "Determine liability against FCA DISP rules and precedent and calculate compliant redress.",
+      "semanticType": "Agent",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent",
+        "eaef:complaints-management/mcp-tool/context-broker-hybrid-query-tol2",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/operation/ats11-calculate-redress-amount"
+      ],
+      "entityClass": "Agent",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/agent/draft-agent-agn4",
+      "type": "Entity",
+      "name": "Draft Agent AGN4",
+      "description": "Evaluate STP eligibility and HITL hard-stops, generate the resolution letter, write the audit trail, and dispatch or escalate.",
+      "semanticType": "Agent",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops",
+        "eaef:complaints-management/mcp-tool/notification-service-tol3",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/operation/ats13-generate-resolution-letter",
+        "eaef:complaints-management/operation/ats14-dispatch-resolution-write-audit-trail"
+      ],
+      "entityClass": "Agent",
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/head-of-complaints-operations-dps1",
+      "type": "Entity",
+      "name": "Head of Complaints Operations (DPS1)",
+      "description": "Owner of blueprint data product Canonical Complaint Case Record DPS1.",
+      "semanticType": "Role",
+      "relatesTo": [],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/head-of-core-banking-operations-dps2",
+      "type": "Entity",
+      "name": "Head of Core Banking Operations (DPS2)",
+      "description": "Owner of blueprint data product Customer90 Day Transaction Fee Ledger DPS2.",
+      "semanticType": "Role",
+      "relatesTo": [],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/head-of-cards-payments-dps3",
+      "type": "Entity",
+      "name": "Head of Cards & Payments (DPS3)",
+      "description": "Owner of blueprint data product Card Dispute Authorisation Record DPS3.",
+      "semanticType": "Role",
+      "relatesTo": [],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/consumer-duty-lead-dps4",
+      "type": "Entity",
+      "name": "Consumer Duty Lead (DPS4)",
+      "description": "Owner of blueprint data product Customer Interaction Vulnerability Profile DPS4.",
+      "semanticType": "Role",
+      "relatesTo": [],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/complaints-compliance-manager-dps5",
+      "type": "Entity",
+      "name": "Complaints Compliance Manager (DPS5)",
+      "description": "Owner of blueprint data product FCADISP Policy Precedent Knowledge Graph DPS5.",
+      "semanticType": "Role",
+      "relatesTo": [],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/chief-compliance-officer-dps6",
+      "type": "Entity",
+      "name": "Chief Compliance Officer (DPS6)",
+      "description": "Owner of blueprint data product Tamper Proof Complaint Audit Trail DPS6.",
+      "semanticType": "Role",
+      "relatesTo": [],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/vulnerable-customer-specialist-consumer-duty-team",
+      "type": "Entity",
+      "name": "Vulnerable Customer Specialist (Consumer Duty team)",
+      "description": "Reviewer for step ATS5: Confirm or reject each AI-surfaced vulnerability marker against the 13 FCA markers; verify appropriate support pathway is applied",
+      "semanticType": "Role",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats5-detect-vulnerable-customer-markers"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/business-rule/step-ats5",
+      "type": "Entity",
+      "name": "Step ATS5 business rule",
+      "description": "Specialist may override AI marker detection with written rationale; any override is logged to audit-logger and fed back to the Triage Agent eval set. If SLA breached, case auto-holds (no autonomous progression) and escalates to Consumer Duty Lead queue.",
+      "semanticType": "BusinessRule",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats5-detect-vulnerable-customer-markers",
+        "eaef:complaints-management/role/vulnerable-customer-specialist-consumer-duty-team"
+      ],
+      "eaefStep": [
+        "ATS5"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/complaints-lead-analyst",
+      "type": "Entity",
+      "name": "Complaints Lead Analyst",
+      "description": "Reviewer for step ATS10: Verify liability determination (upheld/not-upheld) is correctly grounded in cited FCA DISP rule and precedent; confirm no misapplied precedent",
+      "semanticType": "Role",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/business-rule/step-ats10",
+      "type": "Entity",
+      "name": "Step ATS10 business rule",
+      "description": "Lead may modify liability with cited policy reference; override triggers re-run of ATS11. If SLA breached and FCA DISP deadline is at risk, case escalates to Complaints Manager with deadline flag.",
+      "semanticType": "BusinessRule",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent",
+        "eaef:complaints-management/role/complaints-lead-analyst"
+      ],
+      "eaefStep": [
+        "ATS10"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/supervisor-lead-per-delegated-redress-approval-matrix",
+      "type": "Entity",
+      "name": "Supervisor / Lead (per Delegated Redress Approval Matrix)",
+      "description": "Reviewer for step ATS11: Confirm redress amount and payout band; apply approval matrix (Analyst ≤ £50, Lead ≤ £250, Manager ≤ £1,000)",
+      "semanticType": "Role",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats11-calculate-redress-amount"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/business-rule/step-ats11",
+      "type": "Entity",
+      "name": "Step ATS11 business rule",
+      "description": "Any redress > £150 mandatorily routes to supervisor approval; amounts above reviewer's delegated authority auto-escalate one tier. Override with adjusted amount is logged with justification. If SLA breached, case holds and escalates to next approval tier.",
+      "semanticType": "BusinessRule",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats11-calculate-redress-amount",
+        "eaef:complaints-management/role/supervisor-lead-per-delegated-redress-approval-matrix"
+      ],
+      "eaefStep": [
+        "ATS11"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/role/complaints-operations-manager-monitoring-workbench",
+      "type": "Entity",
+      "name": "Complaints Operations Manager (Monitoring Workbench)",
+      "description": "Reviewer for step ATS12: Confirm HITL hard-stop resolution for legal threat flags and FCA deadline < 48h cases before any autonomous dispatch; validate STP confidence gate",
+      "semanticType": "Role",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/business-rule/step-ats12",
+      "type": "Entity",
+      "name": "Step ATS12 business rule",
+      "description": "Manager may force a case out of STP into manual handling regardless of confidence. Legal threat flags always block autonomous dispatch. If SLA breached on a < 48h FCA deadline case, mandatory escalation to Complaints Manager and Legal with Monitoring Workbench priority flag.",
+      "semanticType": "BusinessRule",
+      "relatesTo": [
+        "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops",
+        "eaef:complaints-management/role/complaints-operations-manager-monitoring-workbench"
+      ],
+      "eaefStep": [
+        "ATS12"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats1-ingest-complaint-from-channel",
+      "type": "Entity",
+      "name": "ATS1 Ingest Complaint from Channel",
+      "description": "Captures inbound complaint payload from Call Centre, Branch, Mobile App, Email, or Social Media and normalises into a canonical Salesforce FSC case record. Pure data capture and schema mapping — no interpretation.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/triage-agent-agn1",
+        "eaef:complaints-management/ontology/implementation"
+      ],
+      "eaefStep": [
+        "ATS1"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats2-validate-deduplicate-case-record",
+      "type": "Entity",
+      "name": "ATS2 Validate & Deduplicate Case Record",
+      "description": "Checks mandatory fields (customer ID, channel, timestamp), matches against open cases for the same customer/account within a rule-defined window to prevent duplicate case creation. Rule-based lookup and comparison.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/data-product/canonical-complaint-case-record-dps1",
+        "eaef:complaints-management/agent/triage-agent-agn1",
+        "eaef:complaints-management/mcp-tool/secure-query-executor-tol1"
+      ],
+      "eaefStep": [
+        "ATS2"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats3-extract-complaint-intent-issue-category",
+      "type": "Entity",
+      "name": "ATS3 Extract Complaint Intent & Issue Category",
+      "description": "Interprets free-text/transcript complaint narrative to classify into one of six taxonomy categories (duplicate charges, ATM/payment failures, unauthorised transactions, mortgage/loan disputes, account closure/switching, data/privacy). Requires natural-language understanding of unstructured, multi-channel text a rule cannot reliably capture.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/triage-agent-agn1"
+      ],
+      "eaefStep": [
+        "ATS3"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats4-score-sentiment-weight-channel",
+      "type": "Entity",
+      "name": "ATS4 Score Sentiment & Weight Channel",
+      "description": "Synthesises tone, urgency, and distress signals from the narrative and applies channel weighting to produce a sentiment score. Judgment over unstructured language; feeds priority assignment.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/triage-agent-agn1"
+      ],
+      "eaefStep": [
+        "ATS4"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats5-detect-vulnerable-customer-markers",
+      "type": "Entity",
+      "name": "ATS5 Detect Vulnerable Customer Markers",
+      "description": "Scans narrative, interaction history, and transcript for any of the 13 FCA Consumer Duty vulnerability markers. AI surfaces candidate markers but any positive detection is a mandatory HITL hard-stop — the model recommends, a human confirms before autonomous progression.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/data-product/customer-interaction-vulnerability-profile-dps4",
+        "eaef:complaints-management/agent/triage-agent-agn1",
+        "eaef:complaints-management/role/vulnerable-customer-specialist-consumer-duty-team",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/business-rule/step-ats5"
+      ],
+      "eaefStep": [
+        "ATS5"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats6-assign-sla-priority-tier",
+      "type": "Entity",
+      "name": "ATS6 Assign SLA Priority Tier",
+      "description": "Maps issue category, sentiment score, and vulnerability flag to P1 (4h), P2 (24h), or P3 (72h) using a fixed priority matrix. Deterministic rule application once upstream signals exist.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/triage-agent-agn1"
+      ],
+      "eaefStep": [
+        "ATS6"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats7-route-case-to-owning-team",
+      "type": "Entity",
+      "name": "ATS7 Route Case to Owning Team",
+      "description": "Directs the case to the correct resolution queue based on issue category and SLA tier using a routing table — the step that eliminates 40% first-triage mis-routing. Pure rule-based routing.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/triage-agent-agn1"
+      ],
+      "eaefStep": [
+        "ATS7"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats8-gather-multi-system-evidence",
+      "type": "Entity",
+      "name": "ATS8 Gather Multi-System Evidence",
+      "description": "Executes parameterised queries across Temenos T24 (90-day transactions/fees), FIS CAMS (card authorisations/chargebacks), Salesforce FSC (interaction/KYC history), and Verint IVR (transcripts) via secure-query-executor. Structured retrieval with fixed query contracts — no judgment.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/evidence-agent-agn2",
+        "eaef:complaints-management/mcp-tool/secure-query-executor-tol1"
+      ],
+      "eaefStep": [
+        "ATS8"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats9-reconcile-assemble-evidence-package",
+      "type": "Entity",
+      "name": "ATS9 Reconcile & Assemble Evidence Package",
+      "description": "Synthesises heterogeneous evidence from four systems into a coherent, timeline-ordered case evidence package, resolving references across transaction, card, and interaction data. Requires cross-source synthesis beyond simple concatenation.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/evidence-agent-agn2"
+      ],
+      "eaefStep": [
+        "ATS9"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats10-ground-decision-in-fca-disp-policy-precedent",
+      "type": "Entity",
+      "name": "ATS10 Ground Decision in FCA DISP Policy & Precedent",
+      "description": "Retrieves and interprets applicable FCA DISP 1.4/1.6 rules, Consumer Duty obligations, and the 2,400 historical upheld precedents via context-broker-hybrid-query to determine upheld/not-upheld liability. Interpretive judgment grounded in a knowledge graph; liability determination is review-gated.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/data-product/fcadisppolicy-precedent-knowledge-graph-dps5",
+        "eaef:complaints-management/agent/policy-agent-agn3",
+        "eaef:complaints-management/role/complaints-lead-analyst",
+        "eaef:complaints-management/mcp-tool/context-broker-hybrid-query-tol2",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/business-rule/step-ats10"
+      ],
+      "eaefStep": [
+        "ATS10"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats11-calculate-redress-amount",
+      "type": "Entity",
+      "name": "ATS11 Calculate Redress Amount",
+      "description": "Computes redress using the fixed payout scale (Minor £25 / Moderate £200 / Severe £500) and liability band from ATS10. Deterministic calculation, but any result > £150 triggers a mandatory supervisor approval hard-stop.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/policy-agent-agn3",
+        "eaef:complaints-management/role/supervisor-lead-per-delegated-redress-approval-matrix",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/business-rule/step-ats11"
+      ],
+      "eaefStep": [
+        "ATS11"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats12-evaluate-stp-eligibility-hitl-hard-stops",
+      "type": "Entity",
+      "name": "ATS12 Evaluate STP Eligibility & HITL Hard-Stops",
+      "description": "Checks overall confidence ≥ 90% and absence of HITL triggers (vulnerable marker, redress > £150, legal threat / FCA deadline < 48h). Deterministic gate; any trigger routes to Monitoring Workbench for human decision.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/data-product/customer-interaction-vulnerability-profile-dps4",
+        "eaef:complaints-management/agent/draft-agent-agn4",
+        "eaef:complaints-management/role/complaints-operations-manager-monitoring-workbench",
+        "eaef:complaints-management/mcp-tool/notification-service-tol3",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4",
+        "eaef:complaints-management/business-rule/step-ats12"
+      ],
+      "eaefStep": [
+        "ATS12"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats13-generate-resolution-letter",
+      "type": "Entity",
+      "name": "ATS13 Generate Resolution Letter",
+      "description": "Produces an empathic, legally precise SRC or final-response letter grounded in the evidence package and policy determination. Natural-language generation requiring tone, accuracy, and regulatory phrasing.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/agent/draft-agent-agn4"
+      ],
+      "eaefStep": [
+        "ATS13"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    },
+    {
+      "id": "eaef:complaints-management/operation/ats14-dispatch-resolution-write-audit-trail",
+      "type": "Entity",
+      "name": "ATS14 Dispatch Resolution & Write Audit Trail",
+      "description": "Writes a tamper-proof audit record via audit-logger, updates case status in Salesforce FSC, and dispatches the letter to the customer via notification-service. Deterministic posting, logging, and dispatch.",
+      "semanticType": "Operation",
+      "relatesTo": [
+        "eaef:complaints-management/data-product/tamper-proof-complaint-audit-trail-dps6",
+        "eaef:complaints-management/agent/draft-agent-agn4",
+        "eaef:complaints-management/mcp-tool/notification-service-tol3",
+        "eaef:complaints-management/mcp-tool/audit-logger-tol4"
+      ],
+      "eaefStep": [
+        "ATS14"
+      ],
+      "partOf": "eaef:complaints-management/ontology/implementation"
+    }
+  ],
+  "metadata": {
+    "title": "Complaints Management",
+    "slug": "complaints-management",
+    "standard": "JSON-LD 1.1",
+    "contractVersion": "3.1.0",
+    "generator": "eaef-ontology-generator/scripts/generate_ontology.js",
+    "deterministic": true,
+    "fallbackApplied": false,
+    "processReference": "",
+    "functionalBoundary": "auto-eaef-ontology-generator-18rcnj2l",
+    "moduleId": "eaef:complaints-management/module/l2",
+    "industry": "banking-financial-services",
+    "industryInference": {
+      "id": "banking-financial-services",
+      "name": "Banking and Financial Services",
+      "confidence": 0.98,
+      "evidence": [
+        "Blueprint metadata explicitly identifies a retail bank.",
+        "Matched weighted term \"loan\" (2).",
+        "Matched weighted term \"fca\" (70)."
+      ]
+    },
+    "generationWarnings": [],
+    "generatedOn": {
+      "@value": "2026-07-16T00:00:00Z",
+      "@type": "xsd:dateTime"
+    },
+    "artifactType": "implementation"
+  }
+}
